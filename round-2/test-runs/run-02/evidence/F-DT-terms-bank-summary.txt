@@ -1,0 +1,102 @@
+evidence_id ev_64728081cea8f841276859decb3ed4d02309439d3a8c59481a7bbf645d624fc1 operation capture_browser_scenario -> F-DT-terms-bank.json
+[0] scenario_start completed
+[1] w0 completed
+[2] p0 completed
+[3] p0w completed
+[4] p1 completed
+[5] p1w completed
+[6] p1t completed
+[7] p2w completed
+[8] b0 completed
+[9] b0w completed
+[10] b1 completed
+[11] b1w completed
+[12] b1b completed
+[13] b2w completed
+[14] b3 completed
+[15] b3w completed
+[16] b4 completed
+[17] b4w completed
+[18] b4b completed
+[19] b5w completed
+[20] s1 completed
+[21] s1w completed
+[22] rb_bank_disabled completed
+[23] g0 completed
+[24] g0w completed
+[25] c0 completed
+[26] c0w completed
+[27] c1 completed
+[28] c1w completed
+[29] c1b completed
+[30] c2w completed
+[31] d0 completed
+[32] d0w completed
+[33] d1 completed
+[34] d1w completed
+[35] d1b completed
+[36] d2w completed
+[37] s2 completed
+[38] s2w completed
+[39] rb_bank_valid completed
+    screenshot -> F-DT-terms-bank-39-rb_bank_valid.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594846359
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795594846360
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:04:05.770306","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","mobile_no":"","email_id":"","first_
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594846361
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms
+    response: {"message":[{"value":"RUN-02 Terms 50-50","description":"","label":"RUN-02 Terms 50-50"},{"value":"RUN-02 Terms Net 30","description":"","label":"RUN-02 Terms Net 30"}]}
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Terms Net 30","description":"","label":"RUN-02 Terms Net 30"}]}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Terms Net 30&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms&docname=RUN-02 Terms Net 30&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Terms Net 30"}}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}
+    response: {"message":[{"value":"RUN-02 Company Acct - RUN-02 Bank","description":"RUN-02 Bank, RUN-02 Bank - OTC","label":"RUN-02 Company Acct - RUN-02 Bank"}]}
+NET step 9 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Bank Account&with_parent=1&_=1795594846362
+    response: {"docs":[{"doctype":"DocType","name":"Bank Account","creation":"2017-05-29 21:35:13.136357","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"search_fields":"bank,account","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":1,"module":"
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Not Company Acct - RUN-02 Bank&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}&docname=RUN-02 Not Company Ac
+    response: {"message":{}}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}
+    response: {"message":[{"value":"RUN-02 Company Acct - RUN-02 Bank","description":"RUN-02 Bank, RUN-02 Bank - OTC","label":"RUN-02 Company Acct - RUN-02 Bank"}]}
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Company Acct Disabled - RUN-02 Bank&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}&docname=RUN-02 Company A
+    response: {"message":{}}
+NET step 20 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:21:03.638084","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","alias":null,"gender":null,"customer
+NET step 22 GET 200 http://localhost:8081/api/resource/Customer?fields=["payment_terms","default_bank_account"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"payment_terms":"RUN-02 Terms Net 30","default_bank_account":null}]}
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594866853
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795594866854
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:21:03.638084","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","payment_terms":"RUN-02 Terms Net 30
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594866855
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}
+    response: {"message":[{"value":"RUN-02 Company Acct - RUN-02 Bank","description":"RUN-02 Bank, RUN-02 Bank - OTC","label":"RUN-02 Company Acct - RUN-02 Bank"}]}
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Bank Account&with_parent=1&_=1795594866856
+    response: {"docs":[{"doctype":"DocType","name":"Bank Account","creation":"2017-05-29 21:35:13.136357","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"search_fields":"bank,account","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":1,"module":"
+NET step 28 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Company Acct - RUN-02 Bank","description":"RUN-02 Bank, RUN-02 Bank - OTC","label":"RUN-02 Company Acct - RUN-02 Bank"}]}
+NET step 29 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Company Acct - RUN-02 Bank&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}&docname=RUN-02 Company Acct - RUN
+    response: {"message":{"name":"RUN-02 Company Acct - RUN-02 Bank"}}
+NET step 31 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}
+    response: {"message":[{"value":"RUN-02 Selling","description":"MYR","label":"RUN-02 Selling"},{"value":"RUN-02 Selling USD","description":"USD","label":"RUN-02 Selling USD"},{"value":"Standard Selling","description":"MYR","label":"Standard Selling"}]}
+NET step 32 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Price List&with_parent=1&_=1795594866857
+    response: {"docs":[{"doctype":"DocType","name":"Price List","creation":"2013-01-25 11:35:09","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"currency","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":0,"module":"Stock","auton
+NET step 34 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 35 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Selling Disabled&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}&docname=RUN-02 Selling Disabled&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 37 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:21:19.923252","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","alias":null,"gender":null,"customer
+NET step 39 GET 200 http://localhost:8081/api/resource/Customer?fields=["payment_terms","default_bank_account","default_price_list"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"payment_terms":"RUN-02 Terms Net 30","default_bank_account":"RUN-02 Company Acct - RUN-02 Bank","default_price_list":null}]}

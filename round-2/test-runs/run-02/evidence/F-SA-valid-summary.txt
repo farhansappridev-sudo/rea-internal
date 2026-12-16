@@ -1,0 +1,59 @@
+evidence_id ev_4fc126317f5bb84105a93825f6d16fc5ea16b7f65dbcaaedc95f106c1fe8859e operation capture_browser_scenario -> F-SA-valid.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] m0 completed
+[5] m0w completed
+[6] m1 completed
+[7] m1w completed
+[8] m1t completed
+[9] m2w completed
+[10] p0 failed ERROR "Analysis operation timed out after 5000ms: capture_browser_scenario"
+[11] p0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[12] p1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[13] p1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[14] p1t cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[15] p2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] t0 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] t0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] t1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] t1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] t1t cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] t2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] s1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] s1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] rb_c cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] rb_t cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    dom: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595055865
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795595055866
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:43.066142","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","c
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595055867
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator",
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"run02.portal1@example.com","description":"RUN-02 Portal1","label":"run02.portal1@example.com"}]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.portal1@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager&docname=run02.portal1@example.com&fields_to_fetch=[]
+    response: {"message":{"name":"run02.portal1@example.com"}}
+NET step 9 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Person&ignore_user_permissions=0&reference_doctype=Sales Team&page_length=10&link_fieldname=sales_person
+    response: {"message":[{"value":"RUN-02 Person A","description":"Sales Team","label":"RUN-02 Person A"},{"value":"RUN-02 Person B","description":"Sales Team","label":"RUN-02 Person B"},{"value":"Sales Team","description":"","label":"Sales Te

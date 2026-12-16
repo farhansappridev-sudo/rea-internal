@@ -1,0 +1,33 @@
+evidence_id ev_4de3bbc6baec173d0003455a16bccabf1798e1e9a53e0541df373b5a600971f7 operation capture_browser_scenario -> F-AC-internal-used.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] i1 completed
+[5] i1w completed
+[6] r0 completed
+[7] r0w completed
+[8] r1 completed
+[9] r1w completed
+[10] r1t completed
+[11] r2w completed
+[12] i1s completed
+[13] i1sw completed
+    screenshot -> F-AC-internal-used-13-i1sw.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593883681
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795593883682
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:04:05.770306","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593883683
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Admin
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"}]}
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"}]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=OUR TEST COMPANY&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company&docname=OUR TEST COMPANY&fields_to_fetch=[]
+    response: {"message":{"name":"OUR TEST COMPANY"}}
+NET step 12 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Internal Customer <a href=\"http://localhost/desk/customer/RUN-01%20Internal\" rel=\"noopener noreferrer\">RUN-01 Internal</a> already exists for <strong>OUR TEST COMPANY</strong>. Disable it to make this Customer internal.","as_table":false,"title":"Internal Customer Already Exists","indicator":"red","raise_exception":1,"__frappe_exc_id":"49ab9f627551fd1e35b996ba6610431a3d99321165ad4d3c6f8e990c"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Internal Customer <a href="http://localhost/desk/customer/RUN-01%20Internal">RUN-01 Internal</a> already exists for <strong>OUR TEST COMPANY</strong>. Disable it to make this Customer internal.
+    response: {"exception":"frappe.exceptions.ValidationError: Internal Customer <a href=\"http://localhost/desk/customer/RUN-01%20Internal\">RUN-01 Internal</a> already exists for <strong>OUR TEST COMPANY</strong>. Disable it to make

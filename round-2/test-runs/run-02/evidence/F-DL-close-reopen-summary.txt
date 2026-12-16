@@ -1,0 +1,13 @@
+evidence_id ev_107c51547d65d7a5542b15133b492beb367f7f54e0cf2a597b27d9232ee13c14 operation capture_browser_scenario -> F-DL-close-reopen.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a3t completed
+[6] a3w completed
+[7] x1 completed
+[8] x2 completed
+[9] x3 completed
+[10] shotReopen completed
+    screenshot -> F-DL-close-reopen-10-shotReopen.png

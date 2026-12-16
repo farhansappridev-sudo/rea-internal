@@ -1,0 +1,41 @@
+evidence_id ev_ac5e0380814c218513bc47632678e6e97ce7c62445db3d7d499e690503a537b5 operation capture_browser_scenario -> F-ST-release-date.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] h1 completed
+[5] h1w completed
+[6] d1 completed
+[7] d1t completed
+[8] d1w completed
+[9] s1 completed
+[10] s1w completed
+[11] rb_today completed
+[12] e1 completed
+[13] e1t completed
+[14] e1w completed
+[15] s2 completed
+[16] s2w completed
+[17] rb_future completed
+[18] f1 completed
+[19] f1t completed
+[20] f1w completed
+[21] shotText completed
+    screenshot -> F-ST-release-date-21-shotText.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595319227
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795595319228
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:27:14.337664","modified_by":"Administrator"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595319229
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:28:46.532537","modified_by":"Administrator"
+NET step 11 GET 200 http://localhost:8081/api/resource/Customer?fields=["on_hold","release_date"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"on_hold":1,"release_date":"2026-11-25"}]}
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:28:50.677925","modified_by":"Administrator"
+NET step 17 GET 200 http://localhost:8081/api/resource/Customer?fields=["on_hold","release_date"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"on_hold":1,"release_date":"2026-12-31"}]}

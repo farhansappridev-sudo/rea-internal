@@ -1,0 +1,66 @@
+evidence_id ev_e121903e0c433a0ee2ba0eff2d383cf81ea82b8d3c90db4033d2313ca1d71ecf operation capture_browser_scenario -> F-DL-contact-pairs-1.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a4 completed
+[6] a5 completed
+[7] a6 completed
+[8] a7 completed
+[9] a8 completed
+[10] b1 completed
+[11] b2 completed
+[12] b3 completed
+[13] b4 completed
+[14] b5 completed
+[15] b6 completed
+[16] b7 completed
+[17] b8 completed
+[18] c1 completed
+[19] c2 completed
+[20] c3 completed
+[21] c4 completed
+[22] c5 completed
+[23] c6 completed
+[24] c7 completed
+[25] c8 completed
+[26] d1 completed
+[27] d2 completed
+[28] d3 completed
+[29] d4 completed
+[30] d5 completed
+[31] d6 completed
+[32] d7 completed
+[33] d8 completed
+    screenshot -> F-DL-contact-pairs-1-33-d8.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795591360973
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795591360974
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:37:02.669740","subject":"Your password was changed by Administrator","document_name":"rea-norole@example.com","for_user":"rea-norole@example.com","owner":"Administrator","name":"74j156des0","modified":"2026-11-17 14:37:02.669740"},{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_fi
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territory\"}, {\"fieldname\": \"customer_type\", \"label\": \"Customer Type\"}, {\"fieldname\": \"mobile_no\", \"label\": \"Mobile No\"}, {\"fieldname\": \"email_id\", \"label\": \"Email Id\"}]","sort_field":"customer_name","sort_order":"asc","route_signature":"disabled=0"},{"name":"Customer-Companies","filter_name":"Companies","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0], [\"Customer\", \"customer_type\", \"=\", \"Company\"]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"cu
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","`tabCustomer`.`modified`","`tabCustomer`.`modified_by`","`tabCustomer`.`_user_tags`","`tabCustomer`.`_assign`","`tabCustomer`.`_liked_by`","`tabCustomer`.`docstatus`","`tabCustomer`.`idx`","`tabCustomer`.`customer_type`","`tabCustomer`.`customer_group`","`tabCustomer`.`territory`","`tabCustomer`.`default_currency`","`tabCustomer`.`customer_name`","`tabCustomer`.`image`","`tabCustomer`.`on_hold`","`tabCustomer`.`release_date`","`tabCustomer`.`disabled`"]&filters=[]&order_by=`tabCustomer`.`creation` desc&start=0&page_length=20&view=List&group_by=&with_comment_count=1
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_name","image","on_hold","release_date","disabled","_comment_count"],"values":[["RUN-02 C Mobile","Administrator","2026-11-25 15:22:10.164588","2026-11-25 15:22:10.182665","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 C Mobile",null,0,null,0,0],["RUN-02 C Email","Administrator","2026-11-25 15:22:06.063506","2026-11-25 15:22:06.081415","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 C Email",null,0,null,0,0],["RUN-02 C Last","Administrator","2026-11-25 15:22:02.003077","2026-11-25 15:22:02.027435","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 C Last",null,0,null,0,0],["RUN-02 C First","Administrator","2026-11-25 15:21:57.917368","20
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":26}
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-xvztvlhwuk","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 C FL","first_name":"RUN-02 A","last_name":"B","map_to_first_name":"RUN-02 A","map_to_last_name":"B"}
+    response: {"message":{"name":"RUN-02 C FL","owner":"Administrator","creation":"2026-11-25 15:22:46.012142","modified":"2026-11-25 15:22:46.027199","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FL","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":"RUN-02 A B-RUN-02 C FL","mobile_no":"","email_id":"","first_name":"RUN-02 A","last_name":"B","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":0,"dn_required":0,"disabled":0,"i
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-amruqsguda","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 C FE","email_id":"run02.fe@example.com","first_name":"RUN-02 A","map_to_first_name":"RUN-02 A","email_address":"run02.fe@example.com"}
+    response: {"message":{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-25 15:22:50.149084","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","last_name":"","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":0,"dn_required":
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+    request: routes=[{"creation":"2026-11-25 15:22:41","route":"List/Customer/List"}]
+    response: {}
+NET step 24 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-nxsvbdiluj","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 C FM","mobile_no":"0122222222","first_name":"RUN-02 A","map_to_first_name":"RUN-02 A","mobile_number":"0122222222"}
+    response: {"message":{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 15:22:54.211962","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FM","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":"RUN-02 A-RUN-02 C FM","mobile_no":"0122222222","email_id":"","first_name":"RUN-02 A","last_name":"","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":0,"dn_required":0,"disable
+NET step 32 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-jaezapkefh","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 C LE","email_id":"run02.le@example.com","last_name":"RUN-02 B","map_to_last_name":"RUN-02 B","email_address":"run02.le@example.com"}
+    response: {"message":{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-25 15:22:58.276638","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C LE","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":"RUN-02 B-RUN-02 C LE","mobile_no":"","email_id":"run02.le@example.com","first_name":"","last_name":"RUN-02 B","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":0,"dn_required":

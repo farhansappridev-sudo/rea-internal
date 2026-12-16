@@ -1,0 +1,79 @@
+evidence_id ev_7c2362e6c82cd027ecffb3467b5e0183e678f650e834e2d8a8189015c5c53adc operation capture_browser_scenario -> F-DT-alias-type.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a1b completed
+[4] a1w completed
+[5] a1s completed
+[6] a1sw completed
+[7] rb_alias_spaces completed
+[8] b1 completed
+[9] b1b completed
+[10] b1w completed
+[11] b1s completed
+[12] b1sw completed
+[13] rb_alias_special completed
+[14] c1 completed
+[15] c1b completed
+[16] c1w completed
+[17] c1s completed
+[18] c1sw completed
+[19] rb_alias_long completed
+[20] assert_gender_hidden completed
+[21] t1 completed
+[22] t1w completed
+[23] assert_gender_shown completed
+[24] g0 completed
+[25] g0w completed
+[26] g1 completed
+[27] g1w completed
+[28] g1t completed
+[29] g2w completed
+[30] g2b completed
+[31] gs completed
+[32] gsw completed
+[33] rb_gender completed
+[34] t2 completed
+[35] t2w completed
+[36] t2s completed
+[37] t2sw completed
+[38] rb_type_back completed
+    screenshot -> F-DT-alias-type-38-rb_type_back.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594816211
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795594816212
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:05:54.740893","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594816213
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:21.543719","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 7 GET 200 http://localhost:8081/api/resource/Customer?fields=["alias"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"alias":null}]}
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:25.620984","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 13 GET 200 http://localhost:8081/api/resource/Customer?fields=["alias"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"alias":"AL<b>&amp;\"' é中</b>"}]}
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:29.687848","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 19 GET 200 http://localhost:8081/api/resource/Customer?fields=["alias"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"alias":"RUN-02 AL 1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"}]}
+NET step 24 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender
+    response: {"message":[{"value":"Female","description":"","label":"Female"},{"value":"Genderqueer","description":"","label":"Genderqueer"},{"value":"Male","description":"","label":"Male"},{"value":"Non-Conformin
+NET step 27 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Other","description":"","label":"Other"}]}
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Other&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender&docname=Other&fields_to_fetch=[]
+    response: {"message":{"name":"Other"}}
+NET step 31 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:38.392207","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 33 GET 200 http://localhost:8081/api/resource/Customer?fields=["customer_type","gender"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"customer_type":"Individual","gender":"Other"}]}
+NET step 36 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:42.721908","modified_by":"Administrator","docstatus":0,"idx":0,"naming
+NET step 38 GET 200 http://localhost:8081/api/resource/Customer?fields=["customer_type","gender"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"customer_type":"Partnership","gender":"Other"}]}

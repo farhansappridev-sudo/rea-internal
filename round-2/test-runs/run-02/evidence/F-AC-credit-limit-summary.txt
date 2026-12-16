@@ -1,0 +1,63 @@
+evidence_id ev_ec92a4e4437e4aff229c38cf4892889fea774c609cefd9d96e7c2764b395749f operation capture_browser_scenario -> F-AC-credit-limit.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] a1 completed
+[7] a1t completed
+[8] a1w completed
+[9] a1s completed
+[10] a1sw completed
+[11] rb_decimal completed
+[12] b0 completed
+[13] b0w completed
+[14] b1 completed
+[15] b1t completed
+[16] b1w completed
+[17] b1s completed
+[18] b1sw completed
+[19] rb_negative completed
+[20] c0 failed ERROR "Analysis operation timed out after 5000ms: capture_browser_scenario"
+[21] c0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] c1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] c1t cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] c1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] c1s cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] c1sw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] rb_text cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] d0 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] d0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] d1s cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] d1sw cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593719807
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795593719808
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 15:56:29.220968","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK","customer_type":"Company","alias":"RUN-0
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593719809
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:02:07.873796","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK","customer_type":"Company","alias":"RUN-0
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&filters={"parent":"RUN-02 Details OK"}&fields=["company","credit_limit","overdue_billing_threshold","bypass_credit_limit_check"]
+    response: {"message":[{"company":"OUR TEST COMPANY","credit_limit":1000.55,"overdue_billing_threshold":0.0,"bypass_credit_limit_check":0}]}
+NET step 17 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 0.0","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"a1d8ef785251857c593f20b653545dea8ac52ee46e9b4203cce8156f"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 0.0
+    response: {"exception":"frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 0.0","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback (most recent call last):\\n  File \\\"apps/frappe/frappe/app.
+NET step 19 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&filters={"parent":"RUN-02 Details OK"}&fields=["company","credit_limit"]
+    response: {"message":[{"company":"OUR TEST COMPANY","credit_limit":1000.55}]}

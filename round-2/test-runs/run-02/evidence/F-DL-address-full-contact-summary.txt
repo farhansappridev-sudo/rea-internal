@@ -1,0 +1,86 @@
+evidence_id ev_f82f11434777adf496aa8e88dce212b7185f8576fb9865e2f1bcf38a5b7a8f81 operation capture_browser_scenario -> F-DL-address-full-contact.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a3t completed
+[6] a3w completed
+[7] f1 completed
+[8] f1t completed
+[9] f1w completed
+[10] e1 completed
+[11] e1t completed
+[12] e1w completed
+[13] l1 completed
+[14] l1t completed
+[15] l1w completed
+[16] l2 completed
+[17] l2t completed
+[18] l2w completed
+[19] z1 completed
+[20] z1t completed
+[21] z1w completed
+[22] c1 completed
+[23] c1t completed
+[24] c1w completed
+[25] s1 completed
+[26] s1t completed
+[27] s1w completed
+[28] k1 completed
+[29] k1w completed
+[30] k1t completed
+[31] k2w completed
+[32] sv completed
+[33] svw completed
+[34] d1 completed
+[35] d2 completed
+[36] d3 completed
+[37] d3t completed
+[38] d3w completed
+[39] d4c completed
+[40] d4cw completed
+[41] d4 completed
+[42] d4x completed
+[43] d4t completed
+[44] d4w completed
+[45] d5 completed
+[46] d6 completed
+    screenshot -> F-DL-address-full-contact-46-d6.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795591773186
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795591773187
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:37:02.669740","subject":"Your password was changed by Administrator","document_name":"rea-norole@example.com","for_user":"rea-norole@example.com","owner":"Administrator","name":"74j156des0","modified":"2026-11-17 14:37:02.669740"},{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:36:49.720477","subject":
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territory\"}, {\"fieldname\": \"customer_type\", \"label\": \"Customer Type\"}, {\"fieldname\": \"mobile_no\", \"label\": \"Mobile No\"}, {\"fieldname\": \"email_id\", \"label\": \"Email Id\"}]","sort_field":"customer_name","sort_order":"asc","route_signature":"disabled=0"},{"name":"Customer-Companies","filter_name":"Companies","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0], [\"Customer\", \"customer_type\", \"=\", \"Company\"]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territor
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","`tabCustomer`.`modified`","`tabCustomer`.`modified_by`","`tabCustomer`.`_user_tags`","`tabCustomer`.`_assign`","`tabCustomer`.`_liked_by`","`tabCustomer`.`docstatus`","`tabCustomer`.`idx`","`tabCustomer`.`customer_type`","`tabCustomer`.`customer_group`","`tabCustomer`.`territory`","`tabCustomer`.`default_currency`","`tabCustomer`.`customer_name`","`tabCustomer`.`image`","`tabCustomer`.`on_hold`","`tabCustomer`.`release_date`","`tabCustomer`.`disabled`"]&filters=[]&order_by=`tabCustomer`.`creation` desc&start=0&page_length=20&view=List&group_by=&with_comment_count=1
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_name","image","on_hold","release_date","disabled","_comment_count"],"values":[["RUN-02 A Three","Administrator","2026-11-25 15:28:56.646349","2026-11-25 15:28:56.715359","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A Three",null,0,null,0,0],["RUN-02 A Country","Administrator","2026-11-25 15:28:20.093824","2026-11-25 15:28:20.093824","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A Country",null,0,null,0,0],["RUN-02 A Zip","Administrator","2026-11-25 15:28:13.481413","2026-11-25 15:28:13.481413","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A Zip",null,0,null,0,0],["RUN-02 A State","Administrator","2026-11-25 15:28:08.679137","2026-11-25 15:28:08.679137","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A Stat
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":41}
+NET step 24 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+    request: routes=[{"creation":"2026-11-25 15:29:33","route":"List/Customer/List"}]
+    response: {}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Afghanistan","description":"","label":"Afghanistan"},{"value":"Albania","description":"","label":"Albania"},{"value":"Algeria","description":"","label":"Algeria"},{"value":"American Samoa","description":"","label":"American Samoa"},{"value":"Andorra","description":"","label":"Andorra"},{"value":"Angola","description":"","label":"Angola"},{"value":"Anguilla","description":"","label":"Anguilla"},{"value":"Antarctica","description":"","label":"Antarctica"},{"value":"Antigua and Barbuda","description":"","label":"Antigua & Barbuda"},{"value":"Argentina","description":"","label":"Argentina"}]}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Afghanistan","description":"","label":"Afghanistan"},{"value":"Albania","description":"","label":"Albania"},{"value":"Algeria","description":"","label":"Algeria"},{"value":"American Samoa","description":"","label":"American Samoa"},{"value":"Andorra","description":"","label":"Andorra"},{"value":"Angola","description":"","label":"Angola"},{"value":"Anguilla","description":"","label":"Anguilla"},{"value":"Antarctica","description":"","label":"Antarctica"},{"value":"Antigua and Barbuda","description":"","label":"Antigua & Barbuda"},{"value":"Argentina","description":"","label":"Argentina"}]}
+NET step 29 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=Malaysia&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Malaysia","description":"","label":"Malaysia"}]}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Malaysia&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address&docname=Malaysia&fields_to_fetch=[]
+    response: {"message":{"name":"Malaysia"}}
+NET step 32 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-iqspslasae","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 A Full","address_line1":"1 RUN-02 Street","address_line2":"Floor 2","pincode":"50000","city":"Kuala Lumpur","state":"WP","email_id":"run02.full@example.com","first_name":"RUN-02 Full","country":"Malaysia","map_to_first_name":"RUN-02 Full","email_address":"run02.full@example.com","country_address":"Malaysia"}
+    response: {"message":{"name":"RUN-02 A Full","owner":"Administrator","creation":"2026-11-25 15:29:48.110807","modified":"2026-11-25 15:29:48.144304","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Full","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":"RUN-02 A Full-Billing","primary_address":"1 RUN-02 Street<br>\nFloor 2<br>Kuala Lumpur<br>\nWP<br>50000<br>Malaysia<br>\n<br>\n","customer_primary_contact":"RUN-02 Full-RUN-02 A Full","mobile_no":"","email_id":"run02.full@example.com","first_name":"RUN-02 Full","last_name":"","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":
+NET step 39 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Afghanistan","description":"","label":"Afghanistan"},{"value":"Albania","description":"","label":"Albania"},{"value":"Algeria","description":"","label":"Algeria"},{"value":"American Samoa","description":"","label":"American Samoa"},{"value":"Andorra","description":"","label":"Andorra"},{"value":"Angola","description":"","label":"Angola"},{"value":"Anguilla","description":"","label":"Anguilla"},{"value":"Antarctica","description":"","label":"Antarctica"},{"value":"Antigua and Barbuda","description":"","label":"Antigua & Barbuda"},{"value":"Argentina","description":"","label":"Argentina"}]}
+NET step 42 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=Malaysia&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Malaysia","description":"","label":"Malaysia"}]}
+NET step 43 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Malaysia&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address&docname=Malaysia&fields_to_fetch=[]
+    response: {"message":{"name":"Malaysia"}}

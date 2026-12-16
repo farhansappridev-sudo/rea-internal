@@ -1,0 +1,42 @@
+evidence_id ev_c2e99bf27b3e22f0ac86357553f05b85fc79d4e96f4040b6e3e6d0f32b100d11 operation capture_browser_scenario -> F-AC-credit-two.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] a0 completed
+[5] a0w completed
+[6] shotDefaultCompany completed
+[7] a1 completed
+[8] a1t completed
+[9] a1w completed
+[10] b0 completed
+[11] b0w completed
+[12] b1 completed
+[13] b1w completed
+[14] b1t completed
+[15] b2w completed
+[16] b3 completed
+[17] b3t completed
+[18] b3w completed
+[19] bc completed
+[20] bcw completed
+[21] s1 completed
+[22] s1w completed
+[23] rb_cl completed
+    screenshot -> F-AC-credit-two-23-rb_cl.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595395091
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LM&_=1795595395092
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 15:23:31.216734","modified_by":"Administrator","docstatus":0,"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595395093
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_he
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 COMPANY&doctype=Company&ignore_user_permissions=0&reference_doctype=Customer Credit Limit&page_length=10&link_fieldname=company&docname=RUN-02 COMPANY&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 COMPANY"}}
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 16:30:09.628438","modified_by":"Administrator","docstatus":0,"
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&filters={"parent":"RUN-02 C LM"}&fields=["idx","company","credit_limit","bypass_credit_limit_check"]
+    response: {"message":[{"idx":2,"company":"RUN-02 COMPANY","credit_limit":0.0,"bypass_credit_limit_check":1},{"idx":1,"company":"OUR TEST COMPANY","credit_limit":999999999999.0,"bypass_credit

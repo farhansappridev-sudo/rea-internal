@@ -1,0 +1,103 @@
+evidence_id ev_97b8234b11c1dd909ede244f84d24ab2b43e828be25b923ea2e2bf9923d5d382 operation capture_browser_scenario -> F-DT-valid.json
+[0] scenario_start completed
+[1] w0 completed
+[2] n1 completed
+[3] n2 completed
+[4] full completed
+[5] fullw completed
+[6] a1 completed
+[7] a1t completed
+[8] a1w completed
+[9] a2 completed
+[10] a2t completed
+[11] a2w completed
+[12] g0 completed
+[13] g0w completed
+[14] g1 completed
+[15] g1w completed
+[16] g1t completed
+[17] g2w completed
+[18] t1 completed
+[19] t1w completed
+[20] t1t completed
+[21] t2w completed
+[22] u0 completed
+[23] u0w completed
+[24] u1 completed
+[25] u1w completed
+[26] u1t completed
+[27] u2w completed
+[28] p0 completed
+[29] p0w completed
+[30] p1 completed
+[31] p1w completed
+[32] p1t completed
+[33] p2w completed
+[34] sv completed
+[35] svw completed
+    screenshot -> F-DT-valid-35-svw.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593362952
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593362953
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:37:02.669740","subject":"Your password was changed by Administrator","document_name":"rea-norole@example.com","for_user":"rea-norole@example.com","owner":"Administrator","name":"74j156des0","modified":"2026-11-17 14:37:02.669740"},{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:36:49.720477","subject":
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territory\"}, {\"fieldname\": \"customer_type\", \"label\": \"Customer Type\"}, {\"fieldname\": \"mobile_no\", \"label\": \"Mobile No\"}, {\"fieldname\": \"email_id\", \"label\": \"Email Id\"}]","sort_field":"customer_name","sort_order":"asc","route_signature":"disabled=0"},{"name":"Customer-Companies","filter_name":"Companies","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0], [\"Customer\", \"customer_type\", \"=\", \"Company\"]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territor
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","`tabCustomer`.`modified`","`tabCustomer`.`modified_by`","`tabCustomer`.`_user_tags`","`tabCustomer`.`_assign`","`tabCustomer`.`_liked_by`","`tabCustomer`.`docstatus`","`tabCustomer`.`idx`","`tabCustomer`.`customer_type`","`tabCustomer`.`customer_group`","`tabCustomer`.`territory`","`tabCustomer`.`default_currency`","`tabCustomer`.`customer_name`","`tabCustomer`.`image`","`tabCustomer`.`on_hold`","`tabCustomer`.`release_date`","`tabCustomer`.`disabled`"]&filters=[]&order_by=`tabCustomer`.`creation` desc&start=0&page_length=20&view=List&group_by=&with_comment_count=1
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_name","image","on_hold","release_date","disabled","_comment_count"],"values":[["RUN-02 Switch Contact","Administrator","2026-11-25 15:55:01.721511","2026-11-25 15:55:01.721511","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 Switch Contact",null,0,null,0,0],["RUN-02 Bad Country","Administrator","2026-11-25 15:51:14.711055","2026-11-25 15:51:14.711055","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 Bad Country",null,0,null,0,0],["RUN-02 Type Change","Administrator","2026-11-25 15:50:02.181139","2026-11-25 15:50:02.200029","Administrator",null,null,null,0,0,"Individual",null,null,null,"RUN-02 Type Change",null,0,null,0,0],["RUN-02 Addr Long2","Administrator","2026-11-25 15:49:10.638439","2026-11-25 15:49:10.659127","Administrator",null,null,null,0,0,"Co
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":60}
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    request: doctype=Language&docname=en
+    response: {"message":"English"}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"},{"value":"Government","description":"All Customer Groups","label":"Government"},{"value":"Individual","description":"All Customer Groups","label":"Individual"},{"value":"Non Profit","description":"All Customer Groups","label":"Non Profit"}]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer Group&with_parent=1&_=1795593362955
+    response: {"docs":[{"doctype":"DocType","name":"Customer Group","creation":"2013-01-10 16:34:23","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_customer_group","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":0,"module":"Setup","autoname":"field:customer_group_name","naming_rule":"By fieldname","sort_field":"creation","sort_order":"DESC","description":"Groups customers, for pricing and reporting.","read_only":0,"in_create":0,"allow_copy":0,"allow_rename":1,"allow_import":1,"hide_toolbar":0,"track_seen":0,"max_attachments":0,"document_type":"Setup","icon":"users","engine":"InnoDB","is_submittable":0,"show_name_in_global_search":1,"custom":0,"beta":0,"has_web_view":0,"allow_guest_to_view":0,"email_append_to":0,"show_title_field_in_link":0,"migration_hash":"f63e483b3360e0ca5b16d84ac9707c90","translated_doctype":1,"protect_attached_files":0,"is_calendar_and_gantt":0,"quick_entry
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+    request: routes=[{"creation":"2026-11-25 15:56:03","route":"List/Customer/List"}]
+    response: {}
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=Commercial&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"}]}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Commercial&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}&docname=Commercial&fields_to_fetch=[]
+    response: {"message":{"name":"Commercial"}}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"},{"value":"Rest Of The World","description":"All Territories","label":"Rest Of The World"}]}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Territory&with_parent=1&_=1795593362956
+    response: {"docs":[{"doctype":"DocType","name":"Territory","creation":"2013-01-10 16:34:24","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_territory,territory_manager","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":0,"module":"Setup","autoname":"field:territory_name","naming_rule":"By fieldname","sort_field":"creation","sort_order":"DESC","description":"A region you sell in, to group customers and set targets.","read_only":0,"in_create":0,"allow_copy":0,"allow_rename":1,"allow_import":1,"hide_toolbar":0,"track_seen":0,"max_attachments":0,"document_type":"Setup","icon":"map","engine":"InnoDB","is_submittable":0,"show_name_in_global_search":1,"custom":0,"beta":0,"has_web_view":0,"allow_guest_to_view":0,"email_append_to":0,"show_title_field_in_link":0,"migration_hash":"277be41de47c0cd01e2e97c35abb1ccd","translated_doctype":1,"protect_attached_files":0,"is_calendar_and_gantt":
+NET step 19 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=Malaysia&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"}]}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Malaysia&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}&docname=Malaysia&fields_to_fetch=[]
+    response: {"message":{"name":"Malaysia"}}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"AED","description":"","label":"AED"},{"value":"AUD","description":"","label":"AUD"},{"value":"CHF","description":"","label":"CHF"},{"value":"CNY","description":"","label":"CNY"},{"value":"EUR","description":"","label":"EUR"},{"value":"GBP","description":"","label":"GBP"},{"value":"INR","description":"","label":"INR"},{"value":"JPY","description":"","label":"JPY"},{"value":"MYR","description":"","label":"MYR"},{"value":"USD","description":"","label":"USD"}]}
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=MYR&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"MYR","description":"","label":"MYR"}]}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=MYR&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency&docname=MYR&fields_to_fetch=[]
+    response: {"message":{"name":"MYR"}}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}
+    response: {"message":[]}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Bank Account&with_parent=1&_=1795593362957
+    response: {"docs":[{"doctype":"DocType","name":"Bank Account","creation":"2017-05-29 21:35:13.136357","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"search_fields":"bank,account","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":1,"module":"Accounts","sort_field":"creation","sort_order":"DESC","description":"A bank account of yours or of a customer or supplier.","read_only":0,"in_create":0,"allow_copy":0,"allow_rename":1,"allow_import":1,"hide_toolbar":0,"track_seen":0,"max_attachments":0,"document_type":"Setup","icon":"credit-card","engine":"InnoDB","is_submittable":0,"show_name_in_global_search":0,"custom":0,"beta":0,"has_web_view":0,"allow_guest_to_view":0,"email_append_to":0,"show_title_field_in_link":0,"migration_hash":"fcb72ee0e255791525df9f37f3f3503d","translated_doctype":0,"protect_attached_files":0,"is_calendar_and_gantt":0,"quick_entry":0,"grid_page_length":50,"rows_threshold_for_grid_sea
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}
+    response: {"message":[{"value":"Standard Selling","description":"MYR","label":"Standard Selling"}]}
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Price List&with_parent=1&_=1795593362958
+    response: {"docs":[{"doctype":"DocType","name":"Price List","creation":"2013-01-25 11:35:09","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"currency","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":0,"module":"Stock","autoname":"field:price_list_name","naming_rule":"By fieldname","sort_field":"creation","sort_order":"ASC","description":"A set of item prices for buying, selling or both.","read_only":0,"in_create":0,"allow_copy":0,"allow_rename":1,"allow_import":1,"hide_toolbar":0,"track_seen":0,"max_attachments":1,"document_type":"Setup","icon":"tags","engine":"InnoDB","is_submittable":0,"show_name_in_global_search":1,"custom":0,"beta":0,"has_web_view":0,"allow_guest_to_view":0,"email_append_to":0,"show_title_field_in_link":0,"migration_hash":"00be81a48537e33e37b084438231477e","translated_doctype":1,"protect_attached_files":0,"is_calendar_and_gantt":0,"quick_entry":0,"grid_page_len
+NET step 31 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=Standard Selling&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}
+    response: {"message":[{"value":"Standard Selling","description":"MYR","label":"Standard Selling"}]}
+NET step 32 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Standard Selling&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}&docname=Standard Selling&fields_to_fetch=[]
+    response: {"message":{"name":"Standard Selling"}}
+NET step 32 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms
+    response: {"message":[]}
+NET step 34 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-srscqpjxzk","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":false,"represents_company":"","customer_name":"RUN-02 Details OK","alias":"RUN-02 ALIAS","customer_group":"Commercial","territory":"Malaysia","default_currency":"MYR","default_price_list":"Standard Selling"}&action=Save
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 15:56:29.220968","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK","customer_type":"Company","alias":"RUN-02 ALIAS","gender":null,"customer_group":"Commercial","territory":"Malaysia","image":null,"default_currency":"MYR","default_bank_account":null,"default_price_list":"Standard Selling","payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":null,"mobile_no":"","email_id":"","first_name":"","last_name":"","is_internal_customer":0,"represents_company":null,"tax_id":null,"tax_category":null,"tax_withholding_group":null,"tax_withholding_category":null,"restrict_to_companies":0,"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"release_date":null,"account_manager":null,"default_sale

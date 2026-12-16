@@ -1,0 +1,29 @@
+evidence_id ev_372dadd3b6f053aeaf544f73cb3c24696f412fd75d6ff17d6275ad4062702ffc operation capture_browser_scenario -> dialog-save-empty.json
+[0] scenario_start completed
+    screenshot -> dialog-save-empty-00-scenario_start.png
+[1] w1 completed
+    screenshot -> dialog-save-empty-01-w1.png
+[2] add completed
+    screenshot -> dialog-save-empty-02-add.png
+[3] w2 completed
+    screenshot -> dialog-save-empty-03-w2.png
+[4] save completed
+    screenshot -> dialog-save-empty-04-save.png
+[5] w3 completed
+    screenshot -> dialog-save-empty-05-w3.png
+    dom -> dialog-save-empty-05-w3-dom.json
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795591212190
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795591212191
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldna
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","`tabCustomer`.`modified`","`tabCustomer`.`modified_by`","`tabCustomer`.`_user_tags`","`tabCustomer`.`_assign`","`tabCustomer`.`_liked_by`","`tabCustomer`.`docstatus`","`tabCustomer`.`idx`","`tabCustom
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_name","image","on_hold","release_date","disabled","_comment_count"],"values":[["RUN-01 Blocked","Admin
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[["Customer","on_hold","=",1]]&fields=[]&distinct=false&limit=1001
+    response: {"message":2}

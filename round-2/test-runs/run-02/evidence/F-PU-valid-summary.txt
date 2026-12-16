@@ -1,0 +1,39 @@
+evidence_id ev_227b31d341425aa273bafaa01346709a0b2f529ff95ecc3d25ac5ace8deb31bd operation capture_browser_scenario -> F-PU-valid.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] a0 completed
+[5] a0w completed
+[6] a1 completed
+[7] a1w completed
+[8] a1t completed
+[9] a2w completed
+[10] s1 completed
+[11] s1w completed
+[12] rb_pu completed
+[13] rb_roles completed
+[14] rb_contacts completed
+    screenshot -> F-PU-valid-14-rb_contacts.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595129780
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795595129781
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:43.066142","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","c
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595129782
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator",
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=User&with_parent=1&_=1795595129783
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"run02.portal1@example.com","description":"RUN-02 Portal1","label":"run02.portal1@example.com"}]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.portal1@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}&docname=run02.portal1@example.com&fields_to_fetch=[]
+    response: {"message":{"name":"run02.portal1@example.com"}}
+NET step 9 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Portal User&parent=Customer&filters={"parent":"RUN-02 Switch Contact"}&fields=["idx","user"]
+    response: {"message":[]}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Has Role&parent=User&filters={"parent":"run02.portal1@example.com"}&fields=["role"]
+    response: {"message":[]}
+NET step 14 GET 200 http://localhost:8081/api/resource/Contact?fields=["name","user","email_id"]&filters=[["user","like","run02%"]]
+    response: {"data":[{"name":"RUN-02 Disabled","user":"run02.disabled@example.com","email_id":"run02.disabled@example.com"},{"name":"RUN-02 Portal1","user":"run02.portal1@example.com","email_id":"run02.portal1@example.com"},{"name":"RUN-02 Po

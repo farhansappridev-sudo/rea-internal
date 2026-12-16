@@ -1,0 +1,90 @@
+evidence_id ev_86a8228b602e93088712533360a2deb059ff423cfd32a88fe6793acec2a21039 operation capture_browser_scenario -> F-MI-values.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] m0 completed
+[5] m0w completed
+[6] m1 completed
+[7] m1w completed
+[8] m1b completed
+[9] m2w completed
+[10] n0 completed
+[11] n0w completed
+[12] n1 completed
+[13] n1w completed
+[14] n1b failed ERROR "Analysis operation timed out after 5000ms: capture_browser_scenario"
+[15] n2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] l0 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] l0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] l0b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] l1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] ws cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] wsb cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] wsw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] cd cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] cdb cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] cdw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] s1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] s1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] rb_mi1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] q1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] q1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] q1b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[32] q2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[33] q3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[34] q3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[35] q3b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[36] q4w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[37] q5 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[38] q5b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[39] q5w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[40] s2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[41] s2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[42] rb_mi2 cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594966626
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795594966627
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:42.721908","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custo
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594966628
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator",
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment
+    response: {"message":[{"value":"Lower Income","description":"","label":"Lower Income"},{"value":"Middle Income","description":"","label":"Middle Income"},{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Upper Income&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment&docname=Upper Income&fields_to_fetch=[]
+    response: {"message":{"name":"Upper Income"}}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry
+    response: {"message":[{"value":"Accounting","description":"","label":"Accounting"},{"value":"Advertising","description":"","label":"Advertising"},{"value":"Aerospace","description":"","label":"Aerospace"},{"value":"Agriculture","description
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Accounting","description":"","label":"Accounting"}]}

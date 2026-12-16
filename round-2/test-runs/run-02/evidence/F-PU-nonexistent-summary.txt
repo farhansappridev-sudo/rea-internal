@@ -1,0 +1,31 @@
+evidence_id ev_0e8aa14c9247962bfd8192f2c01649b9dca3d0f295c96f3ed36207c242559c4c operation capture_browser_scenario -> F-PU-nonexistent.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] u1 completed
+[7] u1w completed
+[8] u1f completed
+[9] u1v completed
+[10] u1b completed
+[11] u1x completed
+[12] sv completed
+[13] svw completed
+[14] assert_m24 completed
+    screenshot -> F-PU-nonexistent-14-assert_m24.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654665814
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LM&_=1795654665815
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-26 08:57:06.995588","modified_by":"Administra
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654665816
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your 
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=User&with_parent=1&_=1795654665817
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=nobody.run02@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}&docname=nobody.run02@example.com&fields_to_fetch=[]
+    response: {"message":{}}

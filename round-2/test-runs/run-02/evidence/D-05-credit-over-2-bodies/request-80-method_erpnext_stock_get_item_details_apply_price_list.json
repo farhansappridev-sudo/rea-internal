@@ -1,0 +1,1 @@
+{"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[{"price_list_rate":90.0,"doctype":"Sales Order Item","has_margin":false,"name":"new-sales-order-item-aixefhjdsb","free_item_data":[],"parent":"new-sales-order-ctxgtssolt","parenttype":"Sales Order","child_docname":"new-sales-order-item-aixefhjdsb"}]}}

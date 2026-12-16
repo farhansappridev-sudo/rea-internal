@@ -1,0 +1,34 @@
+evidence_id ev_c92c5dd4f514d967ba6e5fbf1535dcb050d5dbb75ff91782bff52338b5c443ca operation capture_browser_scenario -> D-05-bypass-si.json
+[0] scenario_start completed
+[1] w0 completed
+[2] cr completed
+[3] crw completed
+[4] si failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[5] siw cancelled ERROR "not executed after an earlier action failure"
+[6] sv cancelled ERROR "not executed after an earlier action failure"
+[7] svw cancelled ERROR "not executed after an earlier action failure"
+[8] sub cancelled ERROR "not executed after an earlier action failure"
+[9] subw cancelled ERROR "not executed after an earlier action failure"
+[10] yes cancelled ERROR "not executed after an earlier action failure"
+[11] yesw cancelled ERROR "not executed after an earlier action failure"
+[12] rb cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Order&with_parent=1&_=1795655485278
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Order&name=SAL-ORD-2026-00004&_=1795655485279
+    response: {"docs":[{"name":"SAL-ORD-2026-00004","owner":"Administrator","creation":"2026-11-26 09:10:57.236589","modified":"2026-11-26 09:11:03.141816","modified_by":"Administrator","docstatus":1,"idx":0,"company":"OUR TEST COMPANY","naming_series":"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655485280
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795655485281
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_cost_center, is_group",

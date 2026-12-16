@@ -1,0 +1,100 @@
+evidence_id ev_9875233ac1804573d95853144bc7fbd180216cf6653f8459f7ffb2e1fcf127b5 operation capture_browser_scenario -> F-DL-address-pairs-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a3t completed
+[6] a3w completed
+[7] a4 completed
+[8] a4t completed
+[9] a4w completed
+[10] a5 completed
+[11] a5w completed
+[12] a6 completed
+[13] a6w completed
+[14] a6t completed
+[15] a7w completed
+[16] a8 completed
+[17] assert_L1Country_missing_City_only completed
+[18] b0 completed
+[19] bw completed
+[20] b1 completed
+[21] b2 completed
+[22] b3 completed
+[23] b3t completed
+[24] b3w completed
+[25] b4 completed
+[26] b4t completed
+[27] b4w completed
+[28] b5 completed
+[29] b5t completed
+[30] b5w completed
+[31] b6 completed
+[32] assert_L1State_missing_City completed
+[33] assert_L1State_missing_Country completed
+[34] c0 completed
+[35] cw completed
+[36] c1 completed
+[37] c2 completed
+[38] c3 completed
+[39] c3t completed
+[40] c3w completed
+[41] c4 completed
+[42] c4t completed
+[43] c4w completed
+[44] c5 completed
+[45] c5t completed
+[46] c5w completed
+[47] c6 completed
+[48] assert_L1Zip_missing_City completed
+[49] assert_L1Zip_missing_Country completed
+[50] d0 completed
+[51] dw completed
+[52] d1 completed
+[53] d2 completed
+[54] d3 completed
+[55] d3t completed
+[56] d3w completed
+[57] d4 completed
+[58] d4t completed
+[59] d4w completed
+[60] d5 completed
+[61] d5t completed
+[62] d5w completed
+[63] d6 completed
+[64] assert_L2City_missing_Line1 completed
+[65] assert_L2City_missing_Country completed
+    screenshot -> F-DL-address-pairs-2-65-assert_L2City_missing_Country.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795592193554
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795592193555
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Malaysia&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address&docname=Malaysia&fields_to_fetch=[]
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795592204603
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795592204604
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+NET step 34 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795592212254
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795592212255
+NET step 34 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+NET step 34 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+NET step 50 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 50 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795592219941
+NET step 50 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795592219942
+NET step 50 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+NET step 50 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+NET step 50 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+NET step 50 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001

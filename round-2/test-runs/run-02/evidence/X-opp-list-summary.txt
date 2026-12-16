@@ -1,0 +1,50 @@
+evidence_id ev_e50e1c22868a8ad217f4202c4eec36f4e74bb2a92a316f7633471f151d5cb1e3 operation capture_browser_scenario -> X-opp-list.json
+[0] scenario_start completed
+    screenshot -> X-opp-list-00-scenario_start.png
+[1] w0 completed
+    screenshot -> X-opp-list-01-w0.png
+[2] cr completed
+    screenshot -> X-opp-list-02-cr.png
+[3] crw completed
+    screenshot -> X-opp-list-03-crw.png
+[4] shot1 completed
+    screenshot -> X-opp-list-04-shot1.png
+[5] g2 completed
+    screenshot -> X-opp-list-05-g2.png
+[6] g2w completed
+    screenshot -> X-opp-list-06-g2w.png
+[7] sel failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+    screenshot -> X-opp-list-07-sel.png
+[8] selw cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+[9] act cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+[10] actw cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+[11] rb cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    accessibility: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Opportunity&with_parent=1&_=1795656791783
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Opportunity&name=CRM-OPP-2026-00001&_=1795656791784
+    response: {"docs":[{"name":"CRM-OPP-2026-00001","o
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656791785
+    response: {"message":{"notification_logs":[{"from_
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.crm.utils.get_open_activities
+    response: {"message":{"tasks":[],"events":[],"task
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\"
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656799068
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656799069
+    response: {"message":{"notification_logs":[{"from_
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","f
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":{"keys":["name","owner","crea
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":63}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+    response: {}

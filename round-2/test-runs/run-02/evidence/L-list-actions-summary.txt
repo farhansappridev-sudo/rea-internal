@@ -1,0 +1,23 @@
+evidence_id ev_0a64c05ba4b1643dc1f19f5abce7b75eb35692adc235d341576a091db698405f operation capture_browser_scenario -> L-list-actions.json
+[0] scenario_start completed
+[1] w0 completed
+[2] all failed ERROR "locator.click: Error: strict mode violation: locator('input.list-check-all') resolved to 2 elements:\n    1) <input type=\"checkbox\" title=\"Select All\" class=\"list-header-checkbox list-check-all\"/> aka getByRole('checkbox', { name: 'Select All' })\n    2) <input type=\"checkbox\" title=\"Select All\" class=\"list-header-checkbox list-check-all\"/> aka getByTitle('Select All').nth(1)\n\nCall log:\n\u001b[2m  - waiting for locator('input.list-check-all')\u001b[22m\n"
+[3] allw cancelled ERROR "not executed after an earlier action failure"
+[4] act cancelled ERROR "not executed after an earlier action failure"
+[5] actw cancelled ERROR "not executed after an earlier action failure"
+[6] opp cancelled ERROR "not executed after an earlier action failure"
+[7] lead cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656832059
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656832060
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your 
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"f
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","te
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":63}

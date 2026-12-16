@@ -1,0 +1,75 @@
+evidence_id ev_b83f8589a440dbfb59b087453dfddac0aead3ba2cfbd9749e586608556064401 operation capture_browser_scenario -> D-04-loyalty-auto.json
+[0] scenario_start completed
+[1] w0 completed
+[2] g0 completed
+[3] g0w completed
+[4] g1 completed
+[5] g1w completed
+[6] g1t completed
+[7] g2w completed
+[8] g2b completed
+[9] s1 completed
+[10] s1w completed
+[11] rb_one completed
+[12] x0 completed
+[13] x0w completed
+[14] h0 completed
+[15] h0w completed
+[16] h1 completed
+[17] h1w completed
+[18] h1t completed
+[19] h2w completed
+[20] h2b completed
+[21] s2 completed
+[22] s2w completed
+[23] rb_two completed
+    screenshot -> D-04-loyalty-auto-23-rb_two.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595413176
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795595413177
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-25 15:23:35.302069","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595413178
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"},{"value":"Government","description":"All Customer Groups","label":"Government"},{"value":"Individual","description":"All Customer Groups","label":"I
+NET step 3 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer Group&with_parent=1&_=1795595413179
+    response: {"docs":[{"doctype":"DocType","name":"Customer Group","creation":"2013-01-10 16:34:23","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_customer_group","iss
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Group Loyalty One","description":"All Customer Groups","label":"RUN-02 Group Loyalty One"}]}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Group Loyalty One&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}&docname=RUN-02 Group Loyalty One&fields_to_fetch=[
+    response: {"message":{"name":"RUN-02 Group Loyalty One"}}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"},{"value":"Rest Of The World","description":"All Territories","label":"Rest Of The World"}]}
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Territory&with_parent=1&_=1795595413180
+    response: {"docs":[{"doctype":"DocType","name":"Territory","creation":"2013-01-10 16:34:24","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_territory,territory_manag
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-25 16:30:21.880921","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0
+NET step 11 GET 200 http://localhost:8081/api/resource/Customer?fields=["customer_group","loyalty_program","loyalty_program_tier"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"customer_group":"RUN-02 Group Loyalty One","loyalty_program":"RUN-02 Loyalty Auto","loyalty_program_tier":null}]}
+NET step 12 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595425096
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FM&_=1795595425097
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 15:22:54.211962","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595425098
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"},{"value":"Government","description":"All Customer Groups","label":"Government"},{"value":"Individual","description":"All Customer Groups","label":"I
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer Group&with_parent=1&_=1795595425099
+    response: {"docs":[{"doctype":"DocType","name":"Customer Group","creation":"2013-01-10 16:34:23","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_customer_group","iss
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Group Loyalty Two","description":"All Customer Groups","label":"RUN-02 Group Loyalty Two"}]}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Group Loyalty Two&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}&docname=RUN-02 Group Loyalty Two&fields_to_fetch=[
+    response: {"message":{"name":"RUN-02 Group Loyalty Two"}}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"},{"value":"Rest Of The World","description":"All Territories","label":"Rest Of The World"}]}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Territory&with_parent=1&_=1795595425100
+    response: {"docs":[{"doctype":"DocType","name":"Territory","creation":"2013-01-10 16:34:24","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_territory,territory_manag
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Multiple Loyalty Programs found for Customer <strong>RUN-02 C FM</strong>. Please select manually.","as_table":false,"title":"Message"}
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:30:33.800899","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0
+NET step 23 GET 200 http://localhost:8081/api/resource/Customer?fields=["customer_group","loyalty_program","loyalty_program_tier"]&filters=[["name","=","RUN-02 C FM"]]
+    response: {"data":[{"customer_group":"RUN-02 Group Loyalty Two","loyalty_program":null,"loyalty_program_tier":null}]}

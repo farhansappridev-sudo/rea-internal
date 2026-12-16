@@ -1,0 +1,33 @@
+evidence_id ev_1c1f3812cc5d3d48abec17d569ee0f781460a952733e70389bebbf21a64e5ab5 operation capture_browser_scenario -> X-lead-convert.json
+[0] scenario_start completed
+[1] w0 completed
+[2] cr completed
+[3] crw completed
+[4] cust completed
+[5] custw completed
+[6] sv completed
+[7] svw completed
+[8] rb completed
+[9] lead completed
+    screenshot -> X-lead-convert-09-lead.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Lead&with_parent=1&_=1795656608837
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Lead&name=CRM-LEAD-2026-00001&_=1795656608838
+    response: {"docs":[{"name":"CRM-LEAD-2026-00001","owner":"Administrator","creation":"2026-11-25 16:17:56.758793","modified":"2026-11-25 16:18:15.224939","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CRM-LEAD-.YYYY.-","first_name":"RUN-02 Lead","lead_name":"RUN-02 Lead","lead_owner":"Adm
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656608839
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.crm.utils.get_open_activities
+    response: {"message":{"tasks":[],"events":[],"tasks_history":[],"events_history":[]}}
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.model.mapper.make_mapped_doc
+    response: {"message":{"owner":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Lead Org","customer_type":"Company","customer_primary_contact":"RUN-02 Lead","mobile_no":"","email_id":"run02.lead@example.com","first_name":"RUN-02 Lead","last_name":"","is_internal_cust
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656608840
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"RUN-02 Lead"}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Lead Org","owner":"Administrator","creation":"2026-11-26 09:30:20.120805","modified":"2026-11-26 09:30:20.120805","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Lead Org","customer_type":"Company","alias":null,"gend
+NET step 8 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name","lead_name","opportunity_name","prospect_name","customer_type","customer_group","territory","customer_primary_contact"]&filters=[["lead_name","=","CRM-LEAD-2026-00001"]]
+    response: {"data":[{"name":"RUN-02 Lead Org","customer_name":"RUN-02 Lead Org","lead_name":"CRM-LEAD-2026-00001","opportunity_name":null,"prospect_name":null,"customer_type":"Company","customer_group":null,"territory":null,"customer_primary_contact":"RUN-02 Lead"}]}
+NET step 9 GET 200 http://localhost:8081/api/resource/Lead/CRM-LEAD-2026-00001
+    response: {"data":{"name":"CRM-LEAD-2026-00001","owner":"Administrator","creation":"2026-11-25 16:17:56.758793","modified":"2026-11-26 09:30:20.128310","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CRM-LEAD-.YYYY.-","first_name":"RUN-02 Lead","lead_name":"RUN-02 Lead","lead_owner":"Admi

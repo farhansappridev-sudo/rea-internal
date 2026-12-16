@@ -1,0 +1,79 @@
+evidence_id ev_a126d2ea4a923e0396bbaa42b113b5b4251a591bc221dc0b5c978db91e87ddce operation capture_browser_scenario -> F-tabs-cleared.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a1w completed
+[4] a1t completed
+[5] a2w completed
+[6] b1 completed
+[7] b1w completed
+[8] b1c completed
+[9] b2w completed
+[10] tt completed
+[11] ttw completed
+[12] c0 completed
+[13] c0t completed
+[14] c0w completed
+[15] c1 completed
+[16] c1w completed
+[17] c1t completed
+[18] c2w completed
+[19] d1 completed
+[20] d1w completed
+[21] d1t completed
+[22] d2w completed
+[23] e1 completed
+[24] e1w completed
+[25] e1c completed
+[26] e2w completed
+[27] st completed
+[28] stw completed
+[29] f1 completed
+[30] f1w completed
+[31] f1c completed
+[32] f2w completed
+[33] g1 completed
+[34] g1w completed
+[35] g1e completed
+[36] g1c completed
+[37] g2w completed
+[38] s1 completed
+[39] s1w completed
+[40] rb_clear completed
+    screenshot -> F-tabs-cleared-40-rb_clear.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595490379
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795595490380
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:28:35.733926","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","default_bank_account":"RUN-02 Company Acct - RUN-02 Bank","payment_terms":"RUN-02 Terms Net 30","mobile_no":"","email_id":"",
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595490381
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:37:02.669740","subject":"Your p
+NET step 3 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Bank Account&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=default_bank_account&filters={"is_company_account":1}
+    response: {"message":[{"value":"RUN-02 Company Acct - RUN-02 Bank","description":"RUN-02 Bank, RUN-02 Bank - OTC","label":"RUN-02 Company Acct - RUN-02 Bank"}]}
+NET step 3 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Bank Account&with_parent=1&_=1795595490382
+    response: {"docs":[{"doctype":"DocType","name":"Bank Account","creation":"2017-05-29 21:35:13.136357","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"search_fields":"bank,account","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":1,"module":"Accounts","sort_field":"creation","sort_order":"DESC","description":"A bank account of you
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}
+    response: {"message":[{"value":"RUN-02 Selling","description":"MYR","label":"RUN-02 Selling"},{"value":"RUN-02 Selling USD","description":"USD","label":"RUN-02 Selling USD"},{"value":"Standard Selling","description":"MYR","label":"Standard Selling"}]}
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Price List&with_parent=1&_=1795595490383
+    response: {"docs":[{"doctype":"DocType","name":"Price List","creation":"2013-01-25 11:35:09","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"currency","issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":0,"track_changes":0,"module":"Stock","autoname":"field:price_list_name","naming_rule":"By fieldname","sort_field":"creation","sort_or
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms
+    response: {"message":[{"value":"RUN-02 Terms 50-50","description":"","label":"RUN-02 Terms 50-50"},{"value":"RUN-02 Terms Net 30","description":"","label":"RUN-02 Terms Net 30"}]}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category B","description":"","label":"RUN-02 Tax Category B"}]}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Withholding Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_group
+    response: {"message":[{"value":"RUN-02 TW Group","description":"","label":"RUN-02 TW Group"},{"value":"RUN-02 TW Group B","description":"","label":"RUN-02 TW Group B"}]}
+NET step 24 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Withholding Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_category
+    response: {"message":[{"value":"RUN-02 TW Category","description":"","label":"RUN-02 TW Category"},{"value":"RUN-02 TW Category B","description":"","label":"RUN-02 TW Category B"}]}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Partner&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_sales_partner
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"},{"value":"RUN-02 Partner B","description":"","label":"RUN-02 Partner B"}]}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Partner&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_sales_partner
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"},{"value":"RUN-02 Partner B","description":"","label":"RUN-02 Partner B"}]}
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":"Guest"},{"value":"rea-hruser@example.com","description":"rea-hruser","label":"rea-hruser@example.com"},{"value":"rea-norole@example.com","description":"rea-norole","label":"rea-norole@examp
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":"Guest"},{"value":"rea-hruser@example.com","description":"rea-hruser","label":"rea-hruser@example.com"},{"value":"rea-norole@example.com","description":"rea-norole","label":"rea-norole@examp
+NET step 38 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:31:52.055572","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch Contact","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":
+NET step 40 GET 200 http://localhost:8081/api/resource/Customer?fields=["default_bank_account","payment_terms","tax_id","tax_category","tax_withholding_group","tax_withholding_category","default_sales_partner","default_commission_rate","account_manager"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"default_bank_account":"","payment_terms":"","tax_id":"TX<b>&amp;\"' é</b>","tax_category":"","tax_withholding_group":"","tax_withholding_category":"","default_sales_partner":"","default_commission_rate":0.0,"account_manager":""}]}

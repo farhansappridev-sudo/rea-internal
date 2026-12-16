@@ -1,0 +1,19 @@
+evidence_id ev_107bea1067014ca8455de8a8c421983e3c5ade75b114f037b6bf91a701248c81 operation capture_browser_scenario -> FL-02-empty-save.json
+[0] scenario_start completed
+[1] w0 completed
+[2] n1 completed
+[3] n2 completed
+[4] full completed
+[5] fullw completed
+[6] sv completed
+[7] svw completed
+    screenshot -> FL-02-empty-save-07-svw.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593306501
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593306502
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert

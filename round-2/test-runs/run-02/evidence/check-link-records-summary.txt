@@ -1,0 +1,79 @@
+evidence_id ev_d8fdfeb1143612a0fae623a39f1c0bec1e0650fbd1e28316693df9b1383cb0be operation capture_browser_scenario -> check-link-records.json
+[0] scenario_start completed
+    screenshot -> check-link-records-00-scenario_start.png
+[1] loyalty completed
+    screenshot -> check-link-records-01-loyalty.png
+[2] g2 completed
+    screenshot -> check-link-records-02-g2.png
+[3] payterm completed
+    screenshot -> check-link-records-03-payterm.png
+[4] g3 completed
+    screenshot -> check-link-records-04-g3.png
+[5] taxcat completed
+    screenshot -> check-link-records-05-taxcat.png
+[6] g4 completed
+    screenshot -> check-link-records-06-g4.png
+[7] taxwh completed
+    screenshot -> check-link-records-07-taxwh.png
+[8] r_lp completed
+    screenshot -> check-link-records-08-r_lp.png
+[9] r_pt completed
+    screenshot -> check-link-records-09-r_pt.png
+[10] r_ptt completed
+    screenshot -> check-link-records-10-r_ptt.png
+[11] r_tc completed
+    screenshot -> check-link-records-11-r_tc.png
+[12] r_tg completed
+    screenshot -> check-link-records-12-r_tg.png
+[13] r_tw completed
+    screenshot -> check-link-records-13-r_tw.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Loyalty Program&with_parent=1&_=1795594364534
+    response: {"docs":[{"doctype":"DocType","name":"Loyalty Program","creation":"2018-01-23 06:23:05.731431","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":1,"track_changes":1,"module":"Accounts","autoname":"field:loyalty_program_name
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594364535
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"descr
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Loyalty Program"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&or
+    response: {"message":[]}
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":[]}
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.model.utils.user_settings.save
+    response: {"message":{"updated_on":"Wed Nov 25 2026 08:12:44 GMT+0000","last_view":"List"}}
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.model.utils.user_settings.save
+    response: {"message":{"updated_on":"Wed Nov 25 2026 08:12:44 GMT+0000","List":{"filters":[],"sort_by":"creation","sort_order":"desc"}}}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Loyalty Program&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":0}
+NET step 2 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Payment Term&with_parent=1&_=1795594369484
+    response: {"docs":[{"doctype":"DocType","name":"Payment Term","creation":"2017-08-10 15:24:54.876365","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":1,"track_changes":1,"module":"Accounts","autoname":"field:payment_term_name","sor
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594369485
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"descr
+NET step 2 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Payment Term"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order
+    response: {"message":[]}
+NET step 2 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":[]}
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Payment Term&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":0}
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Tax Category&with_parent=1&_=1795594374238
+    response: {"docs":[{"doctype":"DocType","name":"Tax Category","creation":"2022-01-19 01:09:28.920486","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":0,"issingle":0,"is_virtual":0,"is_tree":0,"istable":0,"editable_grid":1,"track_changes":1,"module":"Accounts","autoname":"field:title","naming_rule":"B
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594374239
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"descr
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Tax Category"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order
+    response: {"message":[]}
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":[]}
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Tax Category&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":0}
+NET step 6 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Tax Withholding Group&with_parent=1&_=1795594378988
+NET step 6 GET None http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594378989
+NET step 6 POST None http://localhost:8081/api/method/frappe.desk.listview.get_list_settings

@@ -1,0 +1,15 @@
+evidence_id ev_df582029b386c86473f3ec5b249dc276f89b6b08ceb4dbbb8aaa4c92caf2361a operation capture_browser_scenario -> F-DL-address-tabbed.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a3t completed
+[6] a3w completed
+[7] l1 completed
+[8] l1t completed
+[9] l1w completed
+[10] c1 completed
+[11] c1t completed
+[12] c1w completed
+    screenshot -> F-DL-address-tabbed-12-c1w.png

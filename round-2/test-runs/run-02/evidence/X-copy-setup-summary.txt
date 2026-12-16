@@ -1,0 +1,117 @@
+evidence_id ev_dbdb04c351d189cf2faf81538a9339aff5355ce9e2a4515fc6fbfb1db097a5b6 operation capture_browser_scenario -> X-copy-setup.json
+[0] scenario_start completed
+[1] w0 completed
+[2] g completed
+[3] gw completed
+[4] gf completed
+[5] gv completed
+[6] gb completed
+[7] gx completed
+[8] t completed
+[9] tw completed
+[10] tf completed
+[11] tv completed
+[12] tb completed
+[13] tx completed
+[14] c completed
+[15] cw completed
+[16] cf completed
+[17] cv completed
+[18] cb completed
+[19] cx completed
+[20] p completed
+[21] pw completed
+[22] pf completed
+[23] pv completed
+[24] pb completed
+[25] px completed
+[26] pt completed
+[27] ptw completed
+[28] ptf completed
+[29] ptv completed
+[30] ptb completed
+[31] ptx completed
+[32] ttab completed
+[33] ttabw completed
+[34] ti completed
+[35] tiw completed
+[36] tc completed
+[37] tcw completed
+[38] tcf completed
+[39] tcv completed
+[40] tcb completed
+[41] tcx completed
+[42] stab completed
+[43] stabw completed
+[44] sp completed
+[45] spw completed
+[46] spf completed
+[47] spv completed
+[48] spb completed
+[49] spx completed
+[50] sv completed
+[51] svw completed
+[52] rb completed
+    screenshot -> X-copy-setup-52-rb.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Compan
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654970888
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Copy&_=1795654970889
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654970890
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"},{"value":"Government","descr
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer Group&with_parent=1&_=1795654970891
+    response: {"docs":[{"doctype":"DocType","name":"Customer Group","creation":"2013-01-10 16:34:23","modified":"2026-09-16 11:42:07",
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Group Pricing","description":"All Customer Groups","label":"RUN-02 Group Pricing"}]}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Group Pricing&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}&docname=RUN-02 Group Pricing&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Group Pricing"}}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"},{"value":"Rest Of The World","descri
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Territory&with_parent=1&_=1795654970892
+    response: {"docs":[{"doctype":"DocType","name":"Territory","creation":"2013-01-10 16:34:24","modified":"2026-09-16 11:42:07","modi
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Rest Of The World","description":"All Territories","label":"Rest Of The World"}]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Rest Of The World&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}&docname=Rest Of The World&fields_to_fetch=[]
+    response: {"message":{"name":"Rest Of The World"}}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"AED","description":"","label":"AED"},{"value":"AUD","description":"","label":"AUD"},{"value":"CHF"
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"AED","description":"","label":"AED"},{"value":"AUD","description":"","label":"AUD"},{"value":"CHF"
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"MYR","description":"","label":"MYR"}]}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=MYR&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency&docname=MYR&fields_to_fetch=[]
+    response: {"message":{"name":"MYR"}}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}
+    response: {"message":[{"value":"RUN-02 Selling","description":"MYR","label":"RUN-02 Selling"},{"value":"RUN-02 Selling USD","descr
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Price List&with_parent=1&_=1795654970893
+    response: {"docs":[{"doctype":"DocType","name":"Price List","creation":"2013-01-25 11:35:09","modified":"2026-09-16 11:42:07","mod
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Selling","description":"MYR","label":"RUN-02 Selling"},{"value":"RUN-02 Selling USD","descr
+NET step 24 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Selling&doctype=Price List&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_price_list&filters={"selling":["=",1]}&docname=RUN-02 Selling&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Selling"}}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms
+    response: {"message":[{"value":"RUN-02 Terms 50-50","description":"","label":"RUN-02 Terms 50-50"},{"value":"RUN-02 Terms Net 30",
+NET step 29 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Terms Net 30","description":"","label":"RUN-02 Terms Net 30"}]}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Terms Net 30&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=payment_terms&docname=RUN-02 Terms Net 30&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Terms Net 30"}}
+NET step 36 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category
+NET step 39 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category
+NET step 40 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Tax Category&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category&docname=RUN-02 Tax Category&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Tax Category"}}
+NET step 44 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Partner&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_sales_partner
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"},{"value":"RUN-02 Partner B","descri
+NET step 47 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Partner B","description":"","label":"RUN-02 Partner B"}]}
+NET step 48 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"RUN-02 Partner B","commission_rate":10.0}}
+NET step 50 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 
+NET step 52 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_group","territory","default_currency","default_price_list","payment_terms","tax_id","tax_category","default_sales_partner","default_commission_rate"]&filters=[["name","=","RUN-02 X Copy"]]
+    response: {"data":[{"name":"RUN-02 X Copy","customer_group":"RUN-02 Group Pricing","territory":"Rest Of The World","default_curren

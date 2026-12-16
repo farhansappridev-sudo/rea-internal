@@ -1,0 +1,61 @@
+evidence_id ev_8c68281c929738704549a3939326a0c18a6fb9d3d8587c73131fe8a611df409a operation capture_browser_scenario -> F-DL-address-singles-3.json
+[0] scenario_start completed
+[1] w0 completed
+[2] a1 completed
+[3] a2 completed
+[4] a3 completed
+[5] a4 completed
+[6] a4t completed
+[7] a4w completed
+[8] a5 completed
+[9] a6 completed
+[10] b1 completed
+[11] b2 completed
+[12] b3 completed
+[13] b4 completed
+[14] b4t completed
+[15] b4w completed
+[16] b5 completed
+[17] b6 completed
+[18] d1 completed
+[19] d2 completed
+[20] d3 completed
+[21] d4c completed
+[22] d4 completed
+[23] d4x completed
+[24] d4t completed
+[25] d4w completed
+[26] d5 completed
+[27] d6 completed
+    screenshot -> F-DL-address-singles-3-27-d6.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795591682933
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795591682934
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_doctype":null,"description":null,"creation":"2026-11-17 14:37:02.669740","subject":"Your password was changed by Administrator","document_name":"rea-norole@example.com","for_user":"rea-norole@example.com","owner":"Administrator","name":"74j156des0","modified":"2026-11-17 14:37:02.669740"},{"from_user":"Administrator","
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\": \"Customer Name\"}, {\"fieldname\": \"customer_group\", \"label\": \"Customer Group\"}, {\"fieldname\": \"territory\", \"label\": \"Territory\"}, {\"fieldname\": \"customer_type\", \"label\": \"Customer Type\"}, {\"fieldname\": \"mobile_no\", \"label\": \"Mobile No\"}, {\"fieldname\": \"email_id\", \"label\": \"Email Id\"}]","sort_field":"customer_name","sort_order":"asc","route_signature":"disabled=0"},{"name":"Customer-Companies","filter_name
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","`tabCustomer`.`modified`","`tabCustomer`.`modified_by`","`tabCustomer`.`_user_tags`","`tabCustomer`.`_assign`","`tabCustomer`.`_liked_by`","`tabCustomer`.`docstatus`","`tabCustomer`.`idx`","`tabCustomer`.`customer_type`","`tabCustomer`.`customer_group`","`tabCustomer`.`territory`","`tabCustomer`.`default_currency`","`tabCustomer`.`customer_name`","`tabCustomer`.`image`","`tabCustomer`.`on_hold`","`tabCustomer`.`release_date`","`tabCustomer`.`disabled`"]&filters=[]&order_by=`tabCustomer`.`creation` desc&start=0&page_length=20&view=List&group_by=
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_name","image","on_hold","release_date","disabled","_comment_count"],"values":[["RUN-02 A Line2","Administrator","2026-11-25 15:26:32.668264","2026-11-25 15:26:32.668264","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A Line2",null,0,null,0,0],["RUN-02 A City","Administrator","2026-11-25 15:24:35.058580","2026-11-25 15:24:35.058580","Administrator",null,null,null,0,0,"Company",null,null,null,"RUN-02 A City",null,0,null,0,0],["RU
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":37}
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-dfdcntocth","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 A State","state":"WP"}
+    response: {"message":{"name":"RUN-02 A State","owner":"Administrator","creation":"2026-11-25 15:28:08.679137","modified":"2026-11-25 15:28:08.679137","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A State","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":null,"mobile_no":"","email_id":"","first_name":"","last_n
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.doctype.route_history.route_history.deferred_insert
+    request: routes=[{"creation":"2026-11-25 15:28:03","route":"List/Customer/List"}]
+    response: {}
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-wdyviuiuig","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 A Zip","pincode":"50000"}
+    response: {"message":{"name":"RUN-02 A Zip","owner":"Administrator","creation":"2026-11-25 15:28:13.481413","modified":"2026-11-25 15:28:13.481413","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Zip","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":null,"mobile_no":"","email_id":"","first_name":"","last_name"
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Afghanistan","description":"","label":"Afghanistan"},{"value":"Albania","description":"","label":"Albania"},{"value":"Algeria","description":"","label":"Algeria"},{"value":"American Samoa","description":"","label":"American Samoa"},{"value":"Andorra","description":"","label":"Andorra"},{"value":"Angola","description":"","label":"Angola"},{"value":"Anguilla","description":"","label":"Anguilla"},{"value":"Antarctica","description":"","label":"Antarctica"},{"value":"Antigua and Barbuda","description":"","label":"Antigua & Barbuda"},{"value":"Argentina","description":"","label":"Argentina"}]}
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Country&reference_doctype=Customer&page_length=10&link_fieldname=country_address
+    response: {"message":[{"value":"Afghanistan","description":"","label":"Afghanistan"},{"value":"Albania","description":"","label":"Albania"},{"value":"Algeria","description":"","label":"Algeria"},{"value":"American Samoa","description":"","label":"American Samoa"},{"value":"Andorra","description":"","label":"Andorra"},{"value":"Angola","description":"","label":"Angola"},{"value":"Anguilla","description":"","label":"Anguilla"},{"value":"Antarctica","description":"","label":"Antarctica"},{"value":"Antigua and Barbuda","description":"","label":"Antigua & Barbuda"},{"value":"Argentina","description":"","label":"Argentina"}]}
+NET step 26 POST 200 http://localhost:8081/api/method/frappe.client.save
+    request: doc={"docstatus":0,"doctype":"Customer","name":"new-customer-xpaopvxlgv","__islocal":1,"__unsaved":1,"owner":"Administrator","naming_series":"CUST-.YYYY.-","customer_type":"Company","accounts":[],"credit_limits":[],"is_internal_customer":0,"companies":[],"restrict_to_companies":0,"allowed_companies":[],"so_required":0,"dn_required":0,"disabled":0,"is_frozen":0,"on_hold":0,"sales_team":[],"portal_users":[],"language":"en","supplier_numbers":[],"__run_link_triggers":1,"customer_name":"RUN-02 A Country"}
+    response: {"message":{"name":"RUN-02 A Country","owner":"Administrator","creation":"2026-11-25 15:28:20.093824","modified":"2026-11-25 15:28:20.093824","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Country","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":null,"default_price_list":null,"payment_terms":null,"loyalty_program":null,"loyalty_program_tier":null,"customer_primary_address":null,"primary_address":null,"customer_primary_contact":null,"mobile_no":"","email_id":"","first_name":"","la

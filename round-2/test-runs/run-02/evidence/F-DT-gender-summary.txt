@@ -1,0 +1,66 @@
+evidence_id ev_f70e5f5a5ce059ca886200ec2ba032f134d017f7dfad3a3da41561bbfa13e8a8 operation capture_browser_scenario -> F-DT-gender.json
+[0] scenario_start completed
+[1] w0 completed
+[2] g1 completed
+[3] g1w completed
+[4] g1f completed
+[5] g1v completed
+[6] g1b completed
+[7] g1x completed
+[8] g2 completed
+[9] g2w completed
+[10] g2f completed
+[11] g2v completed
+[12] g2b completed
+[13] g2x completed
+[14] s2 completed
+[15] s2w completed
+[16] rb_set completed
+[17] g3 completed
+[18] g3w completed
+[19] g3f completed
+[20] g3v completed
+[21] g3b completed
+[22] g3x completed
+[23] ty completed
+[24] tyw completed
+[25] s3 completed
+[26] s3w completed
+[27] rb_clr completed
+    screenshot -> F-DT-gender-27-rb_clr.png
+    dom -> F-DT-gender-27-rb_clr-dom.json
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595857230
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Indiv Jane Doe&_=1795595857231
+    response: {"docs":[{"name":"RUN-02 Indiv Jane Doe","owner":"Administrator","creation":"2026-11-25 15:23:39.345063","modified":"2026-11-25 15:23:39.360830","modified_by":"Administrator","docstatus":0,"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595857232
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender
+    response: {"message":[{"value":"Female","description":"","label":"Female"},{"value":"Genderqueer","description":"","label":"Genderqueer"},{"value":"Male","description":"","label":"Male"},{"value":"Non
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Gender&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender&docname=No Such Gender&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender
+    response: {"message":[{"value":"Female","description":"","label":"Female"},{"value":"Genderqueer","description":"","label":"Genderqueer"},{"value":"Male","description":"","label":"Male"},{"value":"Non
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Female","description":"","label":"Female"}]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Female&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender&docname=Female&fields_to_fetch=[]
+    response: {"message":{"name":"Female"}}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=customer_group&filters={"is_group":["=",0]}
+    response: {"message":[{"value":"Commercial","description":"All Customer Groups","label":"Commercial"},{"value":"Government","description":"All Customer Groups","label":"Government"},{"value":"Individu
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer Group&with_parent=1&_=1795595857233
+    response: {"docs":[{"doctype":"DocType","name":"Customer Group","creation":"2013-01-10 16:34:23","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"i
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Indiv Jane Doe","owner":"Administrator","creation":"2026-11-25 15:23:39.345063","modified":"2026-11-25 16:37:49.871193","modified_by":"Administrator","docstatus":0,"
+NET step 16 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","gender"]&filters=[["name","=","RUN-02 Indiv Jane Doe"]]
+    response: {"data":[{"name":"RUN-02 Indiv Jane Doe","gender":"Female"}]}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Gender&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=gender
+    response: {"message":[{"value":"Female","description":"","label":"Female"},{"value":"Genderqueer","description":"","label":"Genderqueer"},{"value":"Male","description":"","label":"Male"},{"value":"Non
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Indiv Jane Doe","owner":"Administrator","creation":"2026-11-25 15:23:39.345063","modified":"2026-11-25 16:37:56.736548","modified_by":"Administrator","docstatus":0,"
+NET step 27 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","gender","customer_type"]&filters=[["name","=","RUN-02 Indiv Jane Doe"]]
+    response: {"data":[{"name":"RUN-02 Indiv Jane Doe","gender":"","customer_type":"Individual"}]}

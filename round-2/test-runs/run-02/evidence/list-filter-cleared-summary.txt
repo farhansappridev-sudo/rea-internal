@@ -1,0 +1,6 @@
+evidence_id ev_182272c3b113f7029387d11a66fceea1108869df1604d9a3df94aba658e901cc operation capture_browser_scenario -> list-filter-cleared.json
+[0] scenario_start completed
+[1] w1 completed
+[2] clr completed
+[3] w2 completed
+    screenshot -> list-filter-cleared-03-w2.png

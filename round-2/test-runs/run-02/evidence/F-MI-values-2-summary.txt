@@ -1,0 +1,83 @@
+evidence_id ev_3319fa5b545b6c0598cf544d30e0d2c0fa830d97464f2e44986aa74d787f9bd2 operation capture_browser_scenario -> F-MI-values-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] m0 completed
+[5] m0w completed
+[6] m1 completed
+[7] m1w completed
+[8] m1t completed
+[9] m2w completed
+[10] n1 completed
+[11] n1w completed
+[12] n1t completed
+[13] n2w completed
+[14] ws completed
+[15] wst completed
+[16] wsw completed
+[17] l0 completed
+[18] l0w completed
+[19] l0t completed
+[20] l1w completed
+[21] s1 completed
+[22] s1w completed
+[23] rb_mi1 completed
+[24] q1 completed
+[25] q1w completed
+[26] q1t completed
+[27] q2w completed
+[28] q3 completed
+[29] q3w completed
+[30] q3t completed
+[31] q3u completed
+[32] q4w completed
+[33] q5 completed
+[34] q5b completed
+[35] q5w completed
+[36] cd completed
+[37] cdb completed
+[38] cdw completed
+[39] s2 completed
+[40] s2w completed
+[41] rb_mi2 completed
+    screenshot -> F-MI-values-2-41-rb_mi2.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595025223
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795595025224
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:20:42.721908","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custo
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595025225
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator",
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment
+    response: {"message":[{"value":"Lower Income","description":"","label":"Lower Income"},{"value":"Middle Income","description":"","label":"Middle Income"},{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Upper Income&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment&docname=Upper Income&fields_to_fetch=[]
+    response: {"message":{"name":"Upper Income"}}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry
+    response: {"message":[{"value":"Accounting","description":"","label":"Accounting"},{"value":"Advertising","description":"","label":"Advertising"},{"value":"Aerospace","description":"","label":"Aerospace"},{"value":"Agriculture","description
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"Accounting","description":"","label":"Accounting"}]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Accounting&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry&docname=Accounting&fields_to_fetch=[]
+    response: {"message":{"name":"Accounting"}}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Language&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=language
+    response: {"message":[{"value":"en","description":"en","label":"English"},{"value":"nb","description":"nb","label":"Norsk Bokmål"},{"value":"pt-BR","description":"pt-BR","label":"Português Brasileiro"},{"value":"sr","description":"sr","labe
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:24:01.580642","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custo
+NET step 23 GET 200 http://localhost:8081/api/resource/Customer?fields=["market_segment","industry","language","website"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"market_segment":"Upper Income","industry":"Accounting","language":"","website":"   "}]}
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment
+    response: {"message":[{"value":"Lower Income","description":"","label":"Lower Income"},{"value":"Middle Income","description":"","label":"Middle Income"},{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Market Segment&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=market_segment
+    response: {"message":[{"value":"Lower Income","description":"","label":"Lower Income"},{"value":"Middle Income","description":"","label":"Middle Income"},{"value":"Upper Income","description":"","label":"Upper Income"}]}
+NET step 29 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Industry&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry&docname=No Such Industry&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 39 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:24:12.299576","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custo
+NET step 41 GET 200 http://localhost:8081/api/resource/Customer?fields=["market_segment","industry","language","website","customer_details"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"market_segment":"","industry":null,"language":"","website":"http://a.example.com, http://b.example.com","customer_details":"    "}]}

@@ -1,0 +1,9 @@
+evidence_id ev_c83041b5167e2eeea6650ba92696bdf0d0d90dd0c2852a7a7e377ef47fa90ae5 operation capture_browser_scenario -> F-AC-tab.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+    screenshot -> F-AC-tab-05-addw.png
+    dom -> F-AC-tab-05-addw-dom.json

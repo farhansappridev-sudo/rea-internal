@@ -1,0 +1,99 @@
+evidence_id ev_a49f0387cdd42f75b5422dbc6246c2c074aae95e438255cbf83aedc79d941fb5 operation capture_browser_scenario -> X-pos.json
+[0] scenario_start completed
+[1] w0 completed
+[2] c failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[3] cw cancelled ERROR "not executed after an earlier action failure"
+[4] cf cancelled ERROR "not executed after an earlier action failure"
+[5] cv cancelled ERROR "not executed after an earlier action failure"
+[6] ct cancelled ERROR "not executed after an earlier action failure"
+[7] cx cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Compan
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.desk_page.getpage
+    response: {"docs":[{"name":"point-of-sale","owner":"Administrator","creation":"2020-01-28 22:05:44.819140","modified":"2020-06-01 
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656882431
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.selling.page.point_of_sale.point_of_sale.check_opening_entry
+    response: {"message":[{"name":"POS-OPE-2026-00001","company":"OUR TEST COMPANY","pos_profile":"RUN-02 POS","period_start_date":"20
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_value?doctype=Stock Settings&fieldname=allow_negative_stock&_=1795656882432
+    response: {"message":{"allow_negative_stock":0}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_single_value?doctype=POS Settings&field=invoice_type&_=1795656882433
+    response: {"message":"Sales Invoice"}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.selling.page.point_of_sale.point_of_sale.get_pos_profile_data
+    response: {"message":{"name":"RUN-02 POS","owner":"Administrator","creation":"2026-11-25 16:18:15.291126","modified":"2026-11-25 1
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=POS Settings&_=1795656882434
+    response: {"message":{"name":"POS Settings","owner":"Administrator","creation":null,"modified":"2026-11-11 12:38:45.336131","modif
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.selling.page.point_of_sale.point_of_sale.get_parent_item_group
+    response: {"message":"All Item Groups"}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Invoice&with_parent=1&_=1795656882435
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_value?doctype=POS Profile&fieldname=selling_price_list&filters=RUN-02 POS&_=1795656882436
+    response: {"message":{"selling_price_list":"Standard Selling"}}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_
+NET step 1 POST 200 http://localhost:8081/api/method/run_doc_method
+    response: {"docs":[{"name":"new-sales-invoice-ikkhplarho","owner":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPAN
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.selling.page.point_of_sale.point_of_sale.get_items
+    response: {"message":{"items":[{"item_code":"item123","item_name":"TEST ITEM","description":null,"stock_uom":"Nos","item_image":nu
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer&reference_doctype=&page_length=10&filters={}
+    response: {"message":[{"value":"RUN-02 A Three","description":"RUN-02 A Three, 1 RUN-02 Street<br>\nKuala Lumpur<br>\nMalaysia<br>
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.selling.page.point_of_sale.point_of_sale.get_items
+    response: {"message":{"items":[{"item_code":"item123","item_name":"TEST ITEM","description":null,"stock_uom":"Nos","item_image":nu
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.accounts.party.get_party_details
+    response: {"message":{}}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"OUR TEST COMPANY","tax_id":null}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 POS&doctype=POS Profile&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=pos_profile&query=erpnext.accounts.doctype.pos_profile.pos_profile.pos_profile_query&filters={"company":"O
+    response: {"message":{"name":"RUN-02 POS"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=MYR&doctype=Currency&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=price_list_currency&docname=MYR&fields_to_fetch=[]
+    response: {"message":{"name":"MYR"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Stores - OTC&doctype=Warehouse&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=set_warehouse&docname=Stores - OTC&fields_to_fetch=[]
+    response: {"message":{"name":"Stores - OTC"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Cash - OTC&doctype=Account&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=account_for_change_amount&filters={"account_type":["in",["Cash","Bank"]],"company":"OUR TEST COMPANY","is_grou
+    response: {"message":{"name":"Cash - OTC"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Write Off - OTC&doctype=Account&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=write_off_account&filters={"report_type":"Profit and Loss","is_group":0,"company":"OUR TEST COMPANY"}&doc
+    response: {"message":{"name":"Write Off - OTC"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Main - OTC&doctype=Cost Center&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=write_off_cost_center&filters={"is_group":0,"company":"OUR TEST COMPANY"}&docname=Main - OTC&fields_to_fet
+    response: {"message":{"name":"Main - OTC"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=Debtors - OTC&doctype=Account&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=debit_to&filters={"account_type":"Receivable","is_group":0,"company":"OUR TEST COMPANY"}&docname=Debtors - 
+    response: {"message":{"name":"Debtors - OTC"}}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=MYR&doctype=Currency&ignore_user_permissions=0&reference_doctype=Sales Invoice&page_length=10&link_fieldname=party_account_currency&docname=MYR&fields_to_fetch=[]
+    response: {"message":{"name":"MYR"}}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[]}}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.client.get_value
+    response: {"message":{"account_currency":"MYR"}}
+NET step 1 POST 200 http://localhost:8081/api/method/run_doc_method
+    response: {"docs":[{"name":"new-sales-invoice-ikkhplarho","owner":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPAN
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.setup.doctype.company.company.get_default_company_address
+    response: {}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges
+    response: {"message":{"taxes_and_charges":"Test Inclusive 10 + 20 - OTC","taxes":[{"charge_type":"On Net Total","row_id":null,"acc
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_value?doctype=POS Profile&fieldname=set_grand_total_to_default_mop&filters=RUN-02 POS&_=1795656882437
+    response: {"message":{"set_grand_total_to_default_mop":1}}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 POST 200 http://localhost:8081/api/method/run_doc_method
+    response: {"docs":[{"name":"new-sales-invoice-ikkhplarho","owner":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPAN
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 1 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges
+    response: {}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795656882438
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","mo

@@ -1,0 +1,90 @@
+evidence_id ev_7ac77833792794121196806343b5adc9cc700c4a6577bf7d19c064add9c98930 operation capture_browser_scenario -> F-TX-MI-values.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] a1 completed
+[5] a1t completed
+[6] a1w completed
+[7] a1s completed
+[8] a1sw completed
+[9] rb_spaces completed
+[10] b1 completed
+[11] b1t completed
+[12] b1w completed
+[13] b1s completed
+[14] b1sw completed
+[15] rb_dup completed
+[16] c1 completed
+[17] c1t completed
+[18] c1w completed
+[19] c1s completed
+[20] c1sw completed
+[21] rb_longspecial completed
+[22] tab3 failed ERROR "Analysis operation timed out after 5000ms: capture_browser_scenario"
+[23] tab3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] m0 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] m0w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] m1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] m1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] m1t cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] m2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] n1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] n1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[32] n1t cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[33] n2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[34] l1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[35] l1w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[36] l1b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[37] l2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[38] ms cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[39] msw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[40] rb_mi cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593944375
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Details OK&_=1795593944376
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:02:53.473817","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK",
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593944377
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":nu
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:05:50.616706","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK",
+NET step 9 GET 200 http://localhost:8081/api/resource/Customer?fields=["tax_id"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"tax_id":"   "}]}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[]}
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Details OK","owner":"Administrator","creation":"2026-11-25 15:56:29.220968","modified":"2026-11-25 16:05:54.740893","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Details OK",
+NET step 15 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","tax_id"]&filters=[["tax_id","=","RUN02-TAX-1"]]
+    response: {"data":[{"name":"RUN-02 Details OK","tax_id":"RUN02-TAX-1"},{"name":"RUN-02 Switch Contact","tax_id":"RUN02-TAX-1"}]}
+NET step 17 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[]}
+NET step 19 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Customer RUN-02 Details OK: '<strong>Tax ID</strong>' (TX<b>&amp;\"' é中 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678</b>) will get truncated, as max characters allowed is 140","as_table":false,"title":"Value too big","indicator":"red","raise_exception":1,"__frappe_exc_id":"5e95f9cf8a05dc2a81fa533cb92c490c74dbc6bd535a7b1274f9d332"}
+    EXCEPTION CharacterLengthExceededError: frappe.exceptions.CharacterLengthExceededError: Customer RUN-02 Details OK: '<strong>Tax ID</strong>' (TX<b>&amp;"' é中 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678</b>) will get truncated, as max characters allowed is 140
+    response: {"exception":"frappe.exceptions.CharacterLengthExceededError: Customer RUN-02 Details OK: '<strong>Tax ID</strong>' (TX<b>&amp;\"' é中 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456
+NET step 21 GET 200 http://localhost:8081/api/resource/Customer?fields=["tax_id"]&filters=[["name","=","RUN-02 Details OK"]]
+    response: {"data":[{"tax_id":"RUN02-TAX-1"}]}

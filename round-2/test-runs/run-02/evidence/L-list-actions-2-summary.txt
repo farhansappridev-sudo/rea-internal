@@ -1,0 +1,27 @@
+evidence_id ev_1f73e67ca7f16bf1013c695b28797fca4f4cf43d93c3dea6bcd8af64774e2c90 operation capture_browser_scenario -> L-list-actions-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] all completed
+[3] allw completed
+[4] act completed
+[5] actw completed
+[6] opp completed
+[7] lead completed
+    screenshot -> L-list-actions-2-07-lead.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656848318
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656848319
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters":"[[\"Customer\", \"disabled\", \"=\", 0]]","columns":"[{\"fieldname\": \"customer_name\", \"label\"
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_liked_by","docstatus","idx","customer_type","customer_group","territory","default_currency","customer_na
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[]&fields=[]&distinct=false&limit=1001
+    response: {"message":63}
+NET step 6 GET 200 http://localhost:8081/api/resource/Opportunity?fields=["name","opportunity_from","party_name","status"]&filters=[["name","=","CRM-OPP-2026-00001"]]
+    response: {"data":[{"name":"CRM-OPP-2026-00001","opportunity_from":"Customer","party_name":"RUN-02 Lead Org","status":"Open"}]}
+NET step 7 GET 200 http://localhost:8081/api/resource/Lead?fields=["name","status"]&filters=[["name","=","CRM-LEAD-2026-00001"]]
+    response: {"data":[{"name":"CRM-LEAD-2026-00001","status":"Converted"}]}

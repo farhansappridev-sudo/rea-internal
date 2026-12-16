@@ -1,0 +1,70 @@
+evidence_id ev_73173f607a978bf96c00df0ab868b027bf06fe1ce82eae8181537920d7307517 operation capture_browser_scenario -> F-SA-grid-values.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] inc completed
+[5] incw completed
+[6] incf failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[7] incv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[8] pc cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[9] pcw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[10] pcf cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[11] pcv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[12] pcb cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[13] pcx cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[14] sv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[15] svw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] rb1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] g2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] g2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] tab2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] tab2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] inc2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] inc2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] inc2f cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] inc2v cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] pc2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] pc2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] pc2f cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] pc2v cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] pc2b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] pc2x cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] sv2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[32] sv2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[33] rb2 cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654434225
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795654434226
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654434227
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","

@@ -1,0 +1,18 @@
+evidence_id ev_a5006085c57d0714f93378f603363c164677a0aae33a21c635475a9a07732782 operation capture_browser_scenario -> FL-02-switch.json
+[0] scenario_start completed
+[1] w0 completed
+[2] n1 completed
+[3] n2 completed
+[4] n3 completed
+[5] n3t completed
+[6] n3w completed
+[7] f1 completed
+[8] f1t completed
+[9] f1w completed
+[10] e1 completed
+[11] e1t completed
+[12] e1w completed
+[13] full completed
+[14] fullw completed
+    screenshot -> FL-02-switch-14-fullw.png
+    dom -> FL-02-switch-14-fullw-dom.json

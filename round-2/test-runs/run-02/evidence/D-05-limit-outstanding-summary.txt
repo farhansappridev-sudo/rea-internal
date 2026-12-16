@@ -1,0 +1,61 @@
+evidence_id ev_a8eba9bdd75b26018ebe4dbaf38cb0c60ccf2efd11a62a30d28dbd5cbb1cee0f operation capture_browser_scenario -> D-05-limit-outstanding.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] cl completed
+[7] clw completed
+[8] clf completed
+[9] clv completed
+[10] clb completed
+[11] clx completed
+[12] sv completed
+[13] svw completed
+[14] rb1 completed
+[15] g2 completed
+[16] g2w completed
+[17] tab2 completed
+[18] tab2w completed
+[19] add2 completed
+[20] add2w completed
+[21] cl2 completed
+[22] cl2w completed
+[23] cl2f completed
+[24] cl2v completed
+[25] bp completed
+[26] bpw completed
+[27] bpc completed
+[28] bpx completed
+[29] cl2b completed
+[30] cl2x completed
+[31] sv2 completed
+[32] sv2w completed
+[33] rb2 completed
+    screenshot -> D-05-limit-outstanding-33-rb2.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655380099
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Group&_=1795655380100
+    response: {"docs":[{"name":"RUN-02 X Group","owner":"Administrator","creation":"2026-11-26 09:02:04.376588","modified":"2026-11-26 09:02:16.911849","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 X Group","customer_type":"Company","customer_group":"RU
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655380101
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:
+NET step 12 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 1063.64","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"f4e7b07970205a29263d10066f975cb6e4b1dbf82c7855c0fc0e5155"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 1063.64
+    response: {"exception":"frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 1063.64","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback (most recent call last):\\n  File \\\"apps/frappe/frappe/
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&fields=["company","credit_limit","bypass_credit_limit_check"]&filters={"parent":"RUN-02 X Group"}
+    response: {"message":[]}
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655393500
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Group&_=1795655393501
+    response: {"docs":[{"name":"RUN-02 X Group","owner":"Administrator","creation":"2026-11-26 09:02:04.376588","modified":"2026-11-26 09:02:16.911849","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 X Group","customer_type":"Company","customer_group":"RU
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655393502
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:
+NET step 31 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 X Group","owner":"Administrator","creation":"2026-11-26 09:02:04.376588","modified":"2026-11-26 09:10:04.728254","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 X Group","customer_type":"Company","alias":null,"gender
+NET step 33 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&fields=["company","credit_limit","bypass_credit_limit_check"]&filters={"parent":"RUN-02 X Group"}
+    response: {"message":[{"company":"OUR TEST COMPANY","credit_limit":2000.0,"bypass_credit_limit_check":1}]}

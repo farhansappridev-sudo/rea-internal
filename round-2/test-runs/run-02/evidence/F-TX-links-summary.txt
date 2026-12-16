@@ -1,0 +1,98 @@
+evidence_id ev_313a0e892589a0236707687bcd702f0448f5e826496516dbbe115ef6a80045ec operation capture_browser_scenario -> F-TX-links.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] c0 completed
+[5] c0w completed
+[6] c1 completed
+[7] c1w completed
+[8] c1b completed
+[9] c2w completed
+[10] g0 completed
+[11] g0w completed
+[12] g1 completed
+[13] g1w completed
+[14] g1b completed
+[15] g2w completed
+[16] k0 completed
+[17] k0w completed
+[18] k1 completed
+[19] k1w completed
+[20] k1b completed
+[21] k2w completed
+[22] s1 completed
+[23] s1w completed
+[24] rb_mismatch completed
+[25] x0 completed
+[26] x0w completed
+[27] xt completed
+[28] xtw completed
+[29] d0 completed
+[30] d0w completed
+[31] d1 completed
+[32] d1w completed
+[33] d1b completed
+[34] d2w completed
+[35] e0 completed
+[36] e0w completed
+[37] e1 completed
+[38] e1w completed
+[39] e1b completed
+[40] e2w completed
+[41] s2 completed
+[42] s2w completed
+[43] rb_match completed
+    screenshot -> F-TX-links-43-rb_match.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594927470
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795594927471
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:21:19.923252","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch C
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594927472
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":nu
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category B","description":"","label":"RUN-02 Tax Category B"}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Tax Category Disabled&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category&docname=RUN-02 Tax Category Disabled&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Withholding Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_group
+    response: {"message":[{"value":"RUN-02 TW Group","description":"","label":"RUN-02 TW Group"},{"value":"RUN-02 TW Group B","description":"","label":"RUN-02 TW Group B"}]}
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 TW Group","description":"","label":"RUN-02 TW Group"},{"value":"RUN-02 TW Group B","description":"","label":"RUN-02 TW Group B"}]}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 TW Group&doctype=Tax Withholding Group&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_group&docname=RUN-02 TW Group&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 TW Group"}}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Withholding Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_category
+    response: {"message":[{"value":"RUN-02 TW Category","description":"","label":"RUN-02 TW Category"},{"value":"RUN-02 TW Category B","description":"","label":"RUN-02 TW Category B"}]}
+NET step 19 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 TW Category B","description":"","label":"RUN-02 TW Category B"}]}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 TW Category B&doctype=Tax Withholding Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_category&docname=RUN-02 TW Category B&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 TW Category B"}}
+NET step 22 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:25.986589","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch C
+NET step 24 GET 200 http://localhost:8081/api/resource/Customer?fields=["tax_category","tax_withholding_group","tax_withholding_category"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"tax_category":null,"tax_withholding_group":"RUN-02 TW Group","tax_withholding_category":"RUN-02 TW Category B"}]}
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795594949219
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795594949220
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:25.986589","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch C
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795594949221
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":nu
+NET step 29 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category B","description":"","label":"RUN-02 Tax Category B"}]}
+NET step 32 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Tax Category","description":"","label":"RUN-02 Tax Category"},{"value":"RUN-02 Tax Category B","description":"","label":"RUN-02 Tax Category B"}]}
+NET step 33 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Tax Category&doctype=Tax Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_category&docname=RUN-02 Tax Category&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Tax Category"}}
+NET step 38 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 TW Category","description":"","label":"RUN-02 TW Category"},{"value":"RUN-02 TW Category B","description":"","label":"RUN-02 TW Category B"}]}
+NET step 39 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 TW Category&doctype=Tax Withholding Category&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=tax_withholding_category&docname=RUN-02 TW Category&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 TW Category"}}
+NET step 41 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:43.066142","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 Switch C
+NET step 43 GET 200 http://localhost:8081/api/resource/Customer?fields=["tax_category","tax_withholding_group","tax_withholding_category"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"tax_category":"RUN-02 Tax Category","tax_withholding_group":"RUN-02 TW Group","tax_withholding_category":"RUN-02 TW Category"}]}

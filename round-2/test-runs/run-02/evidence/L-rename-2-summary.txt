@@ -1,0 +1,54 @@
+evidence_id ev_25d9722e5237503291107851766d8e153eebd62cae5f4f98d3659c981844f5eb operation capture_browser_scenario -> L-rename-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] dots completed
+[3] dotsw completed
+[4] ren completed
+[5] renw completed
+[6] nn completed
+[7] nnw completed
+[8] go completed
+[9] gow completed
+[10] rb1 completed
+[11] con completed
+[12] g2 completed
+[13] g2w completed
+[14] dots2 completed
+[15] dots2w completed
+[16] ren2 completed
+[17] ren2w completed
+[18] nn2 completed
+[19] nn2w completed
+[20] go2 completed
+[21] go2w completed
+[22] rb2 completed
+    screenshot -> L-rename-2-22-rb2.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656484069
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C Last&_=1795656484070
+    response: {"docs":[{"name":"RUN-02 C Last","owner":"Administrator","creation":"2026-11-25 15:22:02.003077","modified":"2026-11-25 15:22:02.027435","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C Last","custome
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656484071
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.rename_doc
+    MESSAGE {"message":"Document renamed from <strong>RUN-02 C Last</strong> to <strong>RUN-02 C Last Renamed</strong>","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"message":"RUN-02 C Last Renamed","_server_messages":"[\"{\\\"message\\\":\\\"Document renamed from <strong>RUN-02 C Last</strong> to <strong>RUN-02 C Last Renamed</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\",\\\"indicator\\\":\\\"green\\
+NET step 9 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C Last Renamed&_=1795656484072
+    response: {"docs":[{"name":"RUN-02 C Last Renamed","owner":"Administrator","creation":"2026-11-25 15:22:02.003077","modified":"2026-11-26 09:28:11.952741","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C Last R
+NET step 10 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name"]&filters=[["name","like","RUN-02 C Last%"]]
+    response: {"data":[{"name":"RUN-02 C Last Renamed","customer_name":"RUN-02 C Last Renamed"}]}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Dynamic Link&parent=Contact&fields=["parent","link_name"]&filters=[["link_name","like","RUN-02 C Last%"]]
+    response: {"message":[{"parent":"RUN-02 OnlyLast-RUN-02 C Last","link_name":"RUN-02 C Last Renamed"}]}
+NET step 12 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656497963
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C Last Renamed&_=1795656497964
+    response: {"docs":[{"name":"RUN-02 C Last Renamed","owner":"Administrator","creation":"2026-11-25 15:22:02.003077","modified":"2026-11-26 09:28:11.952741","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C Last R
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656497965
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 20 POST 417 http://localhost:8081/api/method/frappe.rename_doc
+    MESSAGE {"message":"Another Customer with name RUN-02 C First exists, select another name","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"ef3bcc163e8648e7392254dc815e4eb5eaaf980172fc23c724a62ae5"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Another Customer with name RUN-02 C First exists, select another name
+    response: {"exception":"frappe.exceptions.ValidationError: Another Customer with name RUN-02 C First exists, select another name","exc_type":"ValidationError","exc":"[\"Traceback (most recent call last):\\n  File \\\"apps/frappe/frappe/app.py\\\", line 133, in applicati
+NET step 22 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name"]&filters=[["name","in",["RUN-02 C Last Renamed","RUN-02 C First"]]]
+    response: {"data":[{"name":"RUN-02 C First","customer_name":"RUN-02 C First"},{"name":"RUN-02 C Last Renamed","customer_name":"RUN-02 C Last Renamed"}]}

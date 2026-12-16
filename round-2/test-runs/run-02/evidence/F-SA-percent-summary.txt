@@ -1,0 +1,81 @@
+evidence_id ev_5e8891a8b2f372c972a9504fcd78a00cea28799fcbed5d85fe6fea0372b1081a operation capture_browser_scenario -> F-SA-percent.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] p0 completed
+[5] p0w completed
+[6] p1 completed
+[7] p1w completed
+[8] p1t completed
+[9] p2w completed
+[10] m0 completed
+[11] m0w completed
+[12] m1 completed
+[13] m1w completed
+[14] m1t completed
+[15] m2w completed
+[16] t1 completed
+[17] t1w completed
+[18] t1t completed
+[19] t2w completed
+[20] t3 completed
+[21] t3b completed
+[22] t3w completed
+[23] s1 completed
+[24] s1w completed
+[25] rb_c completed
+[26] rb_100 completed
+[27] u0 completed
+[28] u0w completed
+[29] u1 completed
+[30] u1b completed
+[31] u1w completed
+[32] s2 completed
+[33] s2w completed
+[34] rb_150 completed
+    screenshot -> F-SA-percent-34-rb_150.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595189238
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795595189239
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:22:43.066142","modified_by":"Administrator","docstatus":0,"idx":0,"na
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595189240
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Partner&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_sales_partner
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"},{"value":"RUN-02 Partner B","description":"","label":"RUN-02 Partner B"}]}
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Partner&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_sales_partner
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"},{"value":"RUN-02 Partner B","description":"","label":"RUN-02 Partner B"}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Partner A","description":"","label":"RUN-02 Partner A"}]}
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"RUN-02 Partner A","commission_rate":5.0}}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest",
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest",
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"run02.portal1@example.com","description":"RUN-02 Portal1","label":"run02.portal1@example.com"}]}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.portal1@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=account_manager&docname=run02.portal1@example.com&fields_to_fetch=[]
+    response: {"message":{"name":"run02.portal1@example.com"}}
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Person&ignore_user_permissions=0&reference_doctype=Sales Team&page_length=10&link_fieldname=sales_person
+    response: {"message":[{"value":"RUN-02 Person A","description":"Sales Team","label":"RUN-02 Person A"},{"value":"RUN-02 Person B","description":"Sales Team","label":"RUN-02 Person B"},{"value":"Sales Team","des
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Sales Person&ignore_user_permissions=0&reference_doctype=Sales Team&page_length=10&link_fieldname=sales_person
+    response: {"message":[{"value":"RUN-02 Person A","description":"Sales Team","label":"RUN-02 Person A"},{"value":"RUN-02 Person B","description":"Sales Team","label":"RUN-02 Person B"},{"value":"Sales Team","des
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Person A","description":"Sales Team","label":"RUN-02 Person A"}]}
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"RUN-02 Person A","commission_rate":"5"}}
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 Switch Contact","owner":"Administrator","creation":"2026-11-25 15:55:01.721511","modified":"2026-11-25 16:26:47.506810","modified_by":"Administrator","docstatus":0,"idx":0,"na
+NET step 25 GET 200 http://localhost:8081/api/resource/Customer?fields=["account_manager","default_sales_partner","default_commission_rate"]&filters=[["name","=","RUN-02 Switch Contact"]]
+    response: {"data":[{"account_manager":"run02.portal1@example.com","default_sales_partner":"RUN-02 Partner A","default_commission_rate":5.0}]}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Sales Team&parent=Customer&filters={"parent":"RUN-02 Switch Contact"}&fields=["idx","sales_person","allocated_percentage","commission_rate"]
+    response: {"message":[{"idx":1,"sales_person":"RUN-02 Person A","allocated_percentage":100.0,"commission_rate":"5"}]}
+NET step 32 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Total contribution percentage should be equal to 100","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"286ae180660da0522c82f1c3c72d30c49826164c96f7020b49fc2874"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100
+    response: {"exception":"frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback (most recent call 
+NET step 34 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Sales Team&parent=Customer&filters={"parent":"RUN-02 Switch Contact"}&fields=["idx","sales_person","allocated_percentage"]
+    response: {"message":[{"idx":1,"sales_person":"RUN-02 Person A","allocated_percentage":100.0}]}

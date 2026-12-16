@@ -1,0 +1,28 @@
+evidence_id ev_d27f3ec49fc5d5e1bbe28a75767dd66bbaa65052267faa0b8071a7316bce21d2 operation capture_browser_scenario -> S-settings-read.json
+[0] scenario_start completed
+[1] selling completed
+[2] accounts completed
+[3] stock completed
+[4] crm completed
+[5] global completed
+[6] system completed
+[7] pos completed
+[8] company completed
+NET step 0 GET 200 http://localhost:8081/api/method/ping
+    response: {"message":"pong"}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=Selling Settings
+    response: {"message":{"name":"Selling Settings","o
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=Accounts Settings
+    response: {"message":{"name":"Accounts Settings","
+NET step 3 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=Stock Settings
+    response: {"message":{"name":"Stock Settings","own
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=CRM Settings
+    response: {"message":{"name":"CRM Settings","owner
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=Global Defaults
+    response: {"message":{"name":"Global Defaults","ow
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=System Settings
+    response: {"message":{"name":"System Settings","ow
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.client.get?doctype=POS Settings
+    response: {"message":{"name":"POS Settings","owner
+NET step 8 GET 200 http://localhost:8081/api/resource/Company/OUR TEST COMPANY
+    response: {"data":{"name":"OUR TEST COMPANY","owne

@@ -1,0 +1,62 @@
+evidence_id ev_99153f4d824fb25c9bbddfb7c2a9f9ae6d75a9d9460f63b88ddd63b78ca6f92f operation capture_browser_scenario -> F-MI-values-4.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] lg completed
+[5] lgw completed
+[6] lgf completed
+[7] lgv completed
+[8] lgb completed
+[9] lgx completed
+[10] ind completed
+[11] indw completed
+[12] indf completed
+[13] indv completed
+[14] indb completed
+[15] indx completed
+[16] cd completed
+[17] cdw completed
+[18] add completed
+[19] addw completed
+[20] sc completed
+[21] scw completed
+[22] scf completed
+[23] scv completed
+[24] scb completed
+[25] scx completed
+[26] sn completed
+[27] snw0 completed
+[28] snf completed
+[29] snw completed
+[30] snb completed
+[31] snx completed
+[32] sv completed
+[33] svw completed
+[34] rb_two completed
+    screenshot -> F-MI-values-4-34-rb_two.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795652904911
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FE&_=1795652904912
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:27:38.320488","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_ty
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795652904913
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 4 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Language&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=language
+    response: {"message":[{"value":"en","description":"en","label":"English"},{"value":"nb","description":"nb","label":"Norsk Bokmål"},{"value":"pt-BR","description":"pt-BR","label":"Português Brasileiro"},{"value":"sr","description":"sr","label":"Српски"},{"value":"sr-CS",
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"zh","description":"zh","label":"中文"},{"value":"zh-TW","description":"zh-TW","label":"繁體中文"}]}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=zh&doctype=Language&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=language&docname=zh&fields_to_fetch=[]
+    response: {"message":{"name":"zh"}}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry
+    response: {"message":[{"value":"Accounting","description":"","label":"Accounting"},{"value":"Advertising","description":"","label":"Advertising"},{"value":"Aerospace","description":"","label":"Aerospace"},{"value":"Agriculture","description":"","label":"Agriculture"},{"
+NET step 13 GET None http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Industry Type&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=industry
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 24 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 COMPANY&doctype=Company&ignore_user_permissions=0&reference_doctype=Supplier Number At Customer&page_length=10&link_fieldname=company&docname=RUN-02 COMPANY&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 COMPANY"}}
+NET step 32 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:28:47.676500","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_ty
+NET step 34 GET 200 http://localhost:8081/api/resource/Customer/RUN-02 C FE
+    response: {"data":{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:28:47.676500","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_typ

@@ -1,0 +1,7 @@
+evidence_id ev_c6ad53ab49ae954e50c017afd342127468d454f05d4cc5a017f4e845e289b348 operation capture_browser_scenario -> SO-create-menu.json
+[0] scenario_start completed
+[1] w0 completed
+[2] cr completed
+[3] crw completed
+    screenshot -> SO-create-menu-03-crw.png
+    accessibility -> SO-create-menu-03-crw-accessibility.json

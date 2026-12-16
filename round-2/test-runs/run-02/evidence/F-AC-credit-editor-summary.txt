@@ -1,0 +1,12 @@
+evidence_id ev_86b235c213612e8dc80e79254ba1d98fe66ddbba2bde3b8a53c1c2222ceca589 operation capture_browser_scenario -> F-AC-credit-editor.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] ed completed
+[7] edw completed
+[8] probe failed ERROR "Analysis operation timed out after 3000ms: capture_browser_scenario"
+    screenshot -> F-AC-credit-editor-08-probe.png
+    dom -> F-AC-credit-editor-08-probe-dom.json

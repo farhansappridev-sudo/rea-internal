@@ -1,0 +1,90 @@
+evidence_id ev_d328206553a1f20e5e6ecfdf9300ec27e61009dca26e88b27205df16c7b24bfb operation capture_browser_scenario -> F-ST-allowed.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] assert_hidden completed
+[5] chk completed
+[6] chkw completed
+[7] assert_shown completed
+[8] add failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[9] addw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[10] blur cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[11] blurw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[12] sv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[13] svw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[14] rb_one cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[15] add2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] add2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] blur2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] blur2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] sv2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] sv2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] rb_same cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] g3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] g3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] tab3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] tab3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] add3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] add3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] c3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] c3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] c3f cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] c3v cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[32] c3b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[33] c3x cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[34] add4 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[35] add4w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[36] c4 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[37] c4w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[38] c4f cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[39] c4v cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[40] c4b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[41] c4x cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[42] sv3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[43] sv3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[44] rb_bad cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654032554
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A Line1&_=1795654032555
+    response: {"docs":[{"name":"RUN-02 A Line1","owner":"Administrator","creation":"2026-11-25 15:24:27.439954","modified":"2026-11-25 15:24:27.439954","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654032556
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation

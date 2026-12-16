@@ -1,0 +1,61 @@
+evidence_id ev_2ec1e2ae9e19d7f496359db3a468d9b67a33d2d4ddec9b5b0c965f04b9bf4b21 operation capture_browser_scenario -> L-group-currency-menu.json
+[0] scenario_start completed
+[1] w0 completed
+[2] act completed
+[3] actw completed
+[4] gcg completed
+[5] gcgw completed
+[6] rb_gcg completed
+[7] g2 completed
+[8] g2w completed
+[9] cu completed
+[10] cuw completed
+[11] cuf completed
+[12] cuv completed
+[13] cub completed
+[14] cux completed
+[15] sv completed
+[16] svw completed
+[17] rb_cur completed
+[18] g3 completed
+[19] g3w completed
+[20] dots completed
+[21] dotsw completed
+    screenshot -> L-group-currency-menu-21-dotsw.png
+    accessibility -> L-group-currency-menu-21-dotsw-accessibility.json
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656231118
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Group&_=1795656231119
+    response: {"docs":[{"name":"RUN-02 X Group","owner":"Administrator","creation":"2026-11-26 09:02:04.376588","modified":"2026-11-26 09:19:52.518477","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656231120
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation
+NET step 4 POST 417 http://localhost:8081/api/method/run_doc_method
+    MESSAGE {"message":"New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 11700.0","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"68a8993b60eb0d03ddbefa4960317210c64e781c8bd5c148a729af85"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 11700.0
+    response: {"exception":"frappe.exceptions.ValidationError: New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast 11700.0","exc_type":"ValidationError","_exc_source":"erpnext (app
+NET step 6 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_price_list","payment_terms","modified"]&filters=[["name","=","RUN-02 X Group"]]
+    response: {"data":[{"name":"RUN-02 X Group","default_price_list":null,"payment_terms":null,"modified":"2026-11-26 09:19:52.518477"}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656240214
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Copy&_=1795656240215
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 09:03:27.756351","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-",
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656240216
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation
+NET step 12 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"USD","description":"","label":"USD"}]}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=USD&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency&docname=USD&fields_to_fetch=[]
+    response: {"message":{"name":"USD"}}
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 09:24:08.857107","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-",
+NET step 17 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_currency"]&filters=[["name","=","RUN-02 X Copy"]]
+    response: {"data":[{"name":"RUN-02 X Copy","default_currency":"USD"}]}
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656252529
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Copy&_=1795656252530
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 09:24:08.857107","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-",
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656252531
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation

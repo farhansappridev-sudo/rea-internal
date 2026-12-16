@@ -1,0 +1,66 @@
+evidence_id ev_d2ce7530c4ab367fff2635d70c9554845bed400c2397387469315474bc6c25f5 operation capture_browser_scenario -> F-SA-percent-rate.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] pc completed
+[5] pcw completed
+[6] pcf completed
+[7] pcv completed
+[8] cr completed
+[9] crv completed
+[10] pcb completed
+[11] pcx completed
+[12] sv completed
+[13] svw completed
+[14] rb1 completed
+[15] rb1c completed
+[16] g2 completed
+[17] g2w completed
+[18] tab2 completed
+[19] tab2w completed
+[20] pc2 completed
+[21] pc2w completed
+[22] pc2f completed
+[23] pc2v completed
+[24] cr2 completed
+[25] cr2v completed
+[26] pc2b completed
+[27] pc2x completed
+[28] sv2 completed
+[29] sv2w completed
+[30] rb2 completed
+[31] rb2c completed
+    screenshot -> F-SA-percent-rate-31-rb2c.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654475124
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795654475125
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","c
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654475126
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation
+NET step 12 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custom
+    MESSAGE {"message":"Total contribution percentage should be equal to 100","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"84e25359e23b345b884821c7856481af4c28e2c52695cb483687b31d"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100
+    response: {"exception":"frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback (most recent call last):\\n  File \\\"
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Sales Team&parent=Customer&fields=["idx","sales_person","allocated_percentage"]&filters={"parent":"RUN-02 C EM"}
+    response: {"message":[{"idx":1,"sales_person":"Sales Team","allocated_percentage":100.0}]}
+NET step 15 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_commission_rate","default_sales_partner"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"name":"RUN-02 C EM","default_commission_rate":0.0,"default_sales_partner":null}]}
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654488027
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795654488028
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","c
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654488029
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation
+NET step 28 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","custom
+    MESSAGE {"message":"Total contribution percentage should be equal to 100","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"1eb8aa67361de77b631edf94ac5d8a9c58d18907a53ced06763f04f9"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100
+    response: {"exception":"frappe.exceptions.ValidationError: Total contribution percentage should be equal to 100","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback (most recent call last):\\n  File \\\"
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Sales Team&parent=Customer&fields=["idx","sales_person","allocated_percentage"]&filters={"parent":"RUN-02 C EM"}
+    response: {"message":[{"idx":1,"sales_person":"Sales Team","allocated_percentage":100.0}]}
+NET step 31 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_commission_rate"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"name":"RUN-02 C EM","default_commission_rate":0.0}]}

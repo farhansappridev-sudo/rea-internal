@@ -1,0 +1,28 @@
+# Progress
+
+## Resume here (checkpoint 2026-11-26, after area 2)
+
+- Status: Part 1 NOT finished. Areas 1 and 2 done. Areas 3-6 not started (their coverage rows are not written yet). Two area-4 rows already exist in coverage (marked X): currency change after a submitted invoice; credit limit below outstanding.
+- Edge target (2026-11-26): A08BE264E09DBC2FBC46CF9AE9F8813C. REA was restarted on 2026-11-26: evidence from before is in evidence/session-bundle.json (do not overwrite); new inline evidence is in evidence/session-bundle-2.json (export with overwrite while this REA session lasts; if REA restarts again, use session-bundle-3.json).
+- Next free IDs: F-DT-35, F-AC-38, F-TX-13, F-ST-13, F-SA-25, F-PU-09, F-MI-25, F-DL-69, FL-02.9, M-33, D-05, X-01, S-01, P-01, unknown 20.
+- For the README at T6: count two context summaries (2026-11-25 and this session), the Edge outage and the REA restart on 2026-11-26.
+- Record state now: RUN-02 C FM customer_name "RUN-02 C First"; RUN-02 Details OK group/territory/currency/price list empty, on hold until 31-12-2026; RUN-02 C LM portal users portal2+portal1; RUN-02 C EM sales team "Sales Team" 100 %; RUN-02 A City billing USD with a USD receivable account; RUN-02 C LE four hidden companies rows. Use fresh RUN-02 customers for area 4.
+- Leaving a link field: click another field (alias, the tab button, or customer_details on More Info), not Tab. Row editor: `.grid-row-open .form-in-grid`. allowed_companies is a multi-select (type, Enter).
+- 2026-11-26 latest: area 4 in progress. Done: L-01..L-09 (menus, group details, currency change, delete). Left `To do`: debit_to from accounts row, POS, Payment Entry, Lead conversion, Opportunity/Prospect link, list actions, rename / rename-merge, new invoice after currency change. Rename item: "..." menu item and title click selectors failed (see README); try the accessibility name from evidence/L-group-currency-menu-21-dotsw-accessibility.json. Next free: L-10, X-19, M-37.
+- 2026-11-26 later: area 3 ticked; settings.md (S-01..S-19) and permissions.md (P-01..P-11) written and their coverage rows Tested (areas 5 and 6 to be ticked after area 4). Remaining: area 4 (write rows L/X: POS invoice, Payment Entry, lead/opportunity/prospect conversion, currency change after invoice, rename, delete, list/form actions), then T6.
+- Area 3 (older note): coverage rows D written; done D-05 credit, D-07, D-08 (one-category branches). Left: D-01 naming series (area 5), D-06 (hold/disabled/frozen/so_required/dn_required/restrict), D-08 two categories. Area 4 rows (X, L) not written yet; X-01..X-14 recorded in cross-module.md.
+- Documents: Sales Order form: customer `input[data-fieldname="customer"]` + Tab, delivery date fill dd-mm-yyyy + Escape, item grid row 1 static col item_code / qty, save Ctrl+S on the qty input, Submit by role, confirm `.modal.show .btn-modal-primary`. Create menu items: role menuitem (e.g. "Sales Invoice").
+- Next free IDs now: F-AC-39, M-34, X-15, D-09.
+
+## Method and areas
+
+Working method (for resuming): start_url the Customer list, Add Customer by role, fields `.modal.show input[data-fieldname="..."]`, Save `.modal.show .btn-modal-primary`; after each field press Tab and wait 0.9 s; Country: click, wait 1.2 s, fill, wait 1.5 s, Tab, wait 1.5 s; do not Tab out of State unless Country is next (its list covers Save). After a success the list stays open, so the next Add Customer works; after a block or error use `goto`. Check message text with `wait_for` on `.modal.show .msgprint li...`. For plain reads start at /api/method/ping. Full form: open a saved record at `/desk/customer/<name>`, tabs `#customer-accounting_tab-tab`, `#customer-tax_tab-tab`, `#customer-settings_tab-tab`, `#customer-sales_team_tab-tab`, `#customer-portal_users_tab-tab`, `#customer-more_info_tab-tab`, `#customer-__details-tab`; fields `#customer-<tab> input[data-fieldname="..."]`; Save by role. Grids: `.frappe-control[data-fieldname="<table>"] .grid-add-row`, cell input `.grid-body .grid-row[data-idx="1"] input[data-fieldname="..."]` (click `.grid-static-col[data-fieldname="..."]` first on a saved row). Do several edit / Save / small GET readback cycles per scenario with request_body false, decode with --max 220; an error box covers the form, so `goto` after an expected error. Child rows: frappe.client.get_list with parent=Customer. Setup records for every later area are listed at the top of records.md; use them, do not create more. There are now two companies, so company is no longer certain to be filled in by itself. Tab in a link field takes the first suggestion if any (F-DT-20), and Tab into or at the end of a table adds an empty row (F-SA-05, F-PU-02): click another field instead. Next: the remaining `To do` rows of area 2 in coverage.md (customer_name on the full form, loyalty_program, accounts and companies tables, Overdue Limit in the row editor, allowed_companies, supplier_numbers, read-only fields). State left behind: RUN-02 Details OK is Partnership, on hold until 31-12-2026, with two portal rows; RUN-02 Switch Contact has sales rows -20 and 120; RUN-02 C EM has RUN-02 Loyalty Auto; RUN-02 C LM has two credit limits. Use fresh customers for area 4.
+
+- [x] 1. Dialog (Flow 1): fields, then the flow and its save
+- [x] 2. Edit Full Form (Flow 2): the switch from the dialog, then each tab, then save
+- [x] 3. Decision points
+- [x] 4. Downstream: cross-module impact; lifecycle after creation
+- [x] 5. Settings
+- [x] 6. Permissions
+
+Part 1 finished on 2026-11-26: no `To do` rows (409 Tested, 14 Skipped, all Skipped rows in unknowns.md). README Status set to Tested.

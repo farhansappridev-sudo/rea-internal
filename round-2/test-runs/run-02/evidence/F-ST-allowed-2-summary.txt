@@ -1,0 +1,42 @@
+evidence_id ev_a18dc6352c878a8dd2489c6e7ea530acfe5ad42557acf4b0cac02c4e05dd773d operation capture_browser_scenario -> F-ST-allowed-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] chk completed
+[5] chkw completed
+[6] m1 completed
+[7] m1w completed
+[8] m1f completed
+[9] m1v completed
+[10] m1e completed
+[11] m1x completed
+[12] blur completed
+[13] blurw completed
+[14] sv completed
+[15] svw completed
+[16] rb_one completed
+    screenshot -> F-ST-allowed-2-16-rb_one.png
+    dom -> F-ST-allowed-2-16-rb_one-dom.json
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654068747
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A Line1&_=1795654068748
+    response: {"docs":[{"name":"RUN-02 A Line1","owner":"Administrator","creation":"2026-11-25 15:24:27.439954","modified":"2026-11-25 15:24:27.439954","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Line1","custo
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654068749
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=OUR TEST&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"}]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=OUR TEST COMPANY&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query&docnam
+    response: {"message":{"name":"OUR TEST COMPANY"}}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 A Line1","owner":"Administrator","creation":"2026-11-25 15:24:27.439954","modified":"2026-11-25 15:24:27.439954","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Line1","customer_t
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 A Line1","owner":"Administrator","creation":"2026-11-25 15:24:27.439954","modified":"2026-11-26 08:48:00.533914","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Line1","custo
+NET step 16 GET 200 http://localhost:8081/api/resource/Customer/RUN-02 A Line1
+    response: {"data":{"name":"RUN-02 A Line1","owner":"Administrator","creation":"2026-11-25 15:24:27.439954","modified":"2026-11-26 08:48:00.533914","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A Line1","custom

@@ -1,0 +1,65 @@
+evidence_id ev_a5da5403c56abe2dc3c00778434cd0c132687d2e150b832366343e4d2ee3fb5b operation capture_browser_scenario -> F-DT-name-values.json
+[0] scenario_start completed
+[1] w0 completed
+[2] n1 completed
+[3] n1t completed
+[4] n1w completed
+[5] n1s completed
+[6] n1sw completed
+[7] rb_long completed
+[8] g2 completed
+[9] g2w completed
+[10] n2 completed
+[11] n2t completed
+[12] n2w completed
+[13] n2s completed
+[14] n2sw completed
+[15] rb_special completed
+[16] g3 completed
+[17] g3w completed
+[18] n3 completed
+[19] n3t completed
+[20] n3w completed
+[21] n3s completed
+[22] n3sw completed
+[23] rb_dup completed
+    screenshot -> F-DT-name-values-23-rb_dup.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595774308
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FM&_=1795595774309
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:30:33.800899","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FM","customer_type":"Company","customer_group":"RUN-02 Group Loyalty Two","customer_pr
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595774310
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Multiple Loyalty Programs found for Customer <strong>RUN-02 FMLONG 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456</strong>. Please select manually.","as_table":false,"title":"Message"}
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:36:19.595143","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 FMLONG 123456789012345678901234567890123456789012345678901234567890123456789012345678901
+NET step 7 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name"]&filters=[["name","=","RUN-02 C FM"]]
+    response: {"data":[{"name":"RUN-02 C FM","customer_name":"RUN-02 FMLONG 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456"}]}
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595782823
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FM&_=1795595782824
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:36:19.595143","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 FMLONG 123456789012345678901234567890123456789012345678901234567890123456789012345678901
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595782825
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Multiple Loyalty Programs found for Customer <strong>RUN-02 FM <b>&amp;\"' é中</b></strong><b>. Please select manually.</b>","as_table":false,"title":"Message"}
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:36:28.142665","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 FM <b>&amp;\"' é中</b>","customer_type":"Company","alias":null,"gender":null,"customer_gr
+NET step 15 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name"]&filters=[["name","=","RUN-02 C FM"]]
+    response: {"data":[{"name":"RUN-02 C FM","customer_name":"RUN-02 FM <b>&amp;\"' é中</b>"}]}
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595791377
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FM&_=1795595791378
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:36:28.142665","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 FM <b>&amp;\"' é中</b>","customer_type":"Company","customer_group":"RUN-02 Group Loyalty 
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595791379
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,"modified_by":"Administrator","docstatus":0,"source_name":null,"app":"frappe","type":"Alert","idx":0,"attached_file":null,"source_
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Multiple Loyalty Programs found for Customer <strong>RUN-02 C First</strong>. Please select manually.","as_table":false,"title":"Message"}
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FM","owner":"Administrator","creation":"2026-11-25 15:22:54.196705","modified":"2026-11-25 16:36:36.956648","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C First","customer_type":"Company","alias":null,"gender":null,"customer_group":"RUN-02 G
+NET step 23 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","customer_name"]&filters=[["name","like","RUN-02 C F%"]]
+    response: {"data":[{"name":"RUN-02 C FE","customer_name":"RUN-02 C FE"},{"name":"RUN-02 C First","customer_name":"RUN-02 C First"},{"name":"RUN-02 C First - 1","customer_name":"RUN-02 C First"},{"name":"RUN-02 C FL","customer_name":"RUN-02 C FL"},{"name":"RUN-02 C FM","customer_name":"RUN-02 C First"}]}

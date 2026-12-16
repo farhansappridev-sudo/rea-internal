@@ -1,0 +1,56 @@
+evidence_id ev_a776ccf7b2f5d0c2114d88138245bb4fbb2239c94e54c576b827cb1035003f7f operation capture_browser_scenario -> D-05-credit-within.json
+[0] scenario_start completed
+[1] w0 completed
+[2] q completed
+[3] qw completed
+[4] qf completed
+[5] qv completed
+[6] sv completed
+[7] svw completed
+[8] sub completed
+[9] subw completed
+[10] yes completed
+[11] yesw completed
+[12] rb completed
+    screenshot -> D-05-credit-within-12-rb.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Order&with_parent=1&_=1795655324234
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Order&name=SAL-ORD-2026-00003&_=1795655324235
+    response: {"docs":[{"name":"SAL-ORD-2026-00003","owner":"Administrator","creation":"2026-11-26 09:08:02.787180","modified":"2026-11-26 09:08:02.787180","modified_by":"Administrator","docstatus":0,"idx":0,"compa
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655324236
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795655324237
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search
+NET step 6 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[{"price_list_rate":90.0,"doctype":"Sales Order Item","has_margin":false,"name":"g3rv
+NET step 6 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.pricing_rule.pricing_rule.apply_pricing_rule
+    response: {"message":[{"doctype":"Sales Order Item","has_margin":false,"name":"g3rv5m9j6r","free_item_data":[],"parent":"SAL-ORD-2026-00003","parenttype":"Sales Order","child_docname":"g3rv5m9j6r"}]}
+NET step 6 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"SAL-ORD-2026-00003","owner":"Administrator","creation":"2026-11-26 09:08:02.787180","modified":"2026-11-26 09:08:54.111387","modified_by":"Administrator","docstatus":0,"idx":0,"compa
+NET step 7 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 10 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Submitted","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"SAL-ORD-2026-00003","owner":"Administrator","creation":"2026-11-26 09:08:02.787180","modified":"2026-11-26 09:09:00.458044","modified_by":"Administrator","docstatus":1,"idx":0,"compa
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?limit=2&doctype=Sales Order&fields=["name"]&_=1795655324238
+    response: {"message":[{"name":"SAL-ORD-2026-00003"},{"name":"SAL-ORD-2026-00002"}]}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Order&name=SAL-ORD-2026-00003&_=1795655324239
+    response: {"docs":[{"name":"SAL-ORD-2026-00003","owner":"Administrator","creation":"2026-11-26 09:08:02.787180","modified":"2026-11-26 09:09:00.458044","modified_by":"Administrator","docstatus":1,"idx":0,"compa
+NET step 11 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 12 GET 200 http://localhost:8081/api/resource/Sales Order?fields=["name","customer","docstatus","grand_total","status"]&filters=[["customer","=","RUN-02 X Group"]]
+    response: {"data":[{"name":"SAL-ORD-2026-00003","customer":"RUN-02 X Group","docstatus":1,"grand_total":1063.64,"status":"To Deliver and Bill"}]}

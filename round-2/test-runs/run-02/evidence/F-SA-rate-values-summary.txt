@@ -1,0 +1,68 @@
+evidence_id ev_da3c5a4d071171d6e20d0db12648cc12713c55ec9ee9c2cbf841701abae23196 operation capture_browser_scenario -> F-SA-rate-values.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] cr completed
+[5] crv completed
+[6] crb completed
+[7] crx completed
+[8] sv completed
+[9] svw completed
+[10] rb_big completed
+[11] cr2 completed
+[12] cr2b completed
+[13] cr2x completed
+[14] sv2 completed
+[15] sv2w completed
+[16] cr3 completed
+[17] cr3b completed
+[18] cr3x completed
+[19] sv3 completed
+[20] sv3w completed
+[21] rb_zero completed
+[22] cr4 completed
+[23] cr4b completed
+[24] cr4x completed
+[25] sv4 completed
+[26] sv4w completed
+[27] cr5 completed
+[28] cr5b completed
+[29] cr5x completed
+[30] sv5 completed
+[31] sv5w completed
+[32] rb_empty completed
+    screenshot -> F-SA-rate-values-32-rb_empty.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654524626
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795654524627
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654524628
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"C
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:32.430754","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 10 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_commission_rate"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"name":"RUN-02 C EM","default_commission_rate":999999999999.0}]}
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:32.430754","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"C
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:36.597841","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 19 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:36.597841","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"C
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:40.732038","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 21 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_commission_rate"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"name":"RUN-02 C EM","default_commission_rate":0.0}]}
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:40.732038","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"C
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:44.862625","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 30 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:44.862625","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"C
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:55:48.997734","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 32 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","default_commission_rate"]&filters=[["name","=","RUN-02 C EM"]]
+    response: {"data":[{"name":"RUN-02 C EM","default_commission_rate":0.0}]}

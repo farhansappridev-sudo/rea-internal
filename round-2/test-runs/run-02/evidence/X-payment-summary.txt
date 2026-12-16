@@ -1,0 +1,62 @@
+evidence_id ev_185113e79efb8dcc0333936143599261f6de85a1e58307c8c3a74fa05a5496f5 operation capture_browser_scenario -> X-payment.json
+[0] scenario_start completed
+[1] w0 completed
+[2] cr completed
+[3] crw completed
+[4] pay completed
+[5] payw completed
+[6] sv completed
+[7] svw completed
+[8] sub completed
+[9] subw completed
+[10] yes completed
+[11] yesw completed
+[12] rb completed
+[13] si completed
+    screenshot -> X-payment-13-si.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Invoice&with_parent=1&_=1795656651193
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Invoice&name=ACC-SINV-2026-00008&_=1795656651194
+    response: {"docs":[{"name":"ACC-SINV-2026-00008","owner":"Administrator","creation":"2026-11-26 09:17:25.884760","modified":"2026-11-26 09:17:31.959065","modified_by":"Ad
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656651195
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your 
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.unreconcile_payment.unreconcile_payment.doc_has_references
+    response: {"message":0}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795656651196
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Admi
+NET step 4 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry
+    response: {"message":{"owner":"Administrator","docstatus":0,"idx":0,"naming_series":"ACC-PAY-.YYYY.-","payment_type":"Receive","payment_order_status":"Initiated","posting
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Payment Entry&with_parent=1&_=1795656651197
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"ACC-PAY-2026-00001","owner":"Administrator","creation":"2026-11-26 09:31:03.964187","modified":"2026-11-26 09:31:04.026898","modified_by":"Adm
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.notifications.get_open_count?doctype=Payment Entry&name=ACC-PAY-2026-00001&items=["Journal Entry","Bank Transaction"]&_=1795656651198
+    response: {"message":{"count":{"external_links_found":[{"doctype":"Journal Entry","fieldname":"reference_name","count":0,"open_count":0},{"doctype":"Bank Transaction","fi
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.notifications.get_open_count?doctype=Payment Entry&name=ACC-PAY-2026-00001&items=["Journal Entry","Bank Transaction"]&_=1795656651199
+    response: {"message":{"count":{"external_links_found":[{"doctype":"Journal Entry","fieldname":"reference_name","count":0,"open_count":0},{"doctype":"Bank Transaction","fi
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.notifications.get_open_count?doctype=Payment Entry&name=ACC-PAY-2026-00001&items=["Journal Entry","Bank Transaction"]&_=1795656651200
+    response: {"message":{"count":{"external_links_found":[{"doctype":"Journal Entry","fieldname":"reference_name","count":0,"open_count":0},{"doctype":"Bank Transaction","fi
+NET step 10 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Submitted","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"ACC-PAY-2026-00001","owner":"Administrator","creation":"2026-11-26 09:31:03.964187","modified":"2026-11-26 09:31:10.527535","modified_by":"Adm
+NET step 11 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.unreconcile_payment.unreconcile_payment.doc_has_references
+    response: {"message":1}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.notifications.get_open_count?doctype=Payment Entry&name=ACC-PAY-2026-00001&items=["Journal Entry","Bank Transaction"]&_=1795656651201
+    response: {"message":{"count":{"external_links_found":[{"doctype":"Journal Entry","fieldname":"reference_name","count":0,"open_count":0},{"doctype":"Bank Transaction","fi
+NET step 12 GET 200 http://localhost:8081/api/resource/Payment Entry?fields=["name","docstatus","party_type","party","party_name","paid_from","paid_amount","payment_type"]&filters=[["party","=","RUN-02 P L2State"]]
+    response: {"data":[{"name":"ACC-PAY-2026-00001","docstatus":1,"party_type":"Customer","party":"RUN-02 P L2State","party_name":"RUN-02 P L2State","paid_from":"Debtors - OT
+NET step 13 GET 200 http://localhost:8081/api/resource/Sales Invoice?fields=["name","status","outstanding_amount"]&filters=[["name","=","ACC-SINV-2026-00008"]]
+    response: {"data":[{"name":"ACC-SINV-2026-00008","status":"Paid","outstanding_amount":0.0}]}

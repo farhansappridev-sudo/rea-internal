@@ -1,0 +1,121 @@
+evidence_id ev_389a192ac00ba6b1dd5af10425f5f0933649a4ced7e24e07fd1df25550b63c1e operation capture_browser_scenario -> D-05-credit-over-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] c completed
+[3] cw completed
+[4] cf completed
+[5] cv completed
+[6] ct completed
+[7] cx completed
+[8] dd completed
+[9] ddw completed
+[10] ddk completed
+[11] ddx completed
+[12] it completed
+[13] itw completed
+[14] itf completed
+[15] itv completed
+[16] itt completed
+[17] itx completed
+[18] q completed
+[19] qw completed
+[20] qf completed
+[21] qv completed
+[22] sv completed
+[23] svw completed
+[24] sub completed
+[25] subw completed
+[26] yes completed
+[27] yesw completed
+[28] rb completed
+    screenshot -> D-05-credit-over-2-28-rb.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Order&with_parent=1&_=1795655258231
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Order&name=new&_=1795655258232
+    response: {"message":[]}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655258233
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.setup.doctype.company.company.get_default_company_address
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[]}}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=MYR&doctype=Currency&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=price_list_currency&docname=MYR&fields_to_fetch=[]
+    response: {"message":{"name":"MYR"}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges
+    response: {"message":{"taxes_and_charges":"Test Inclusive 10 + 20 - OTC","taxes":[{"charge_type":"On Net Total","row_id":null,"account_head":"GST - OTC","description":"GST","included_in_print_rate":1,"included_in_paid_amount":0,"set_by_item_tax_template":0,"is_tax_withholding_account":0,"cost_center":"Main - 
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795655258234
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_cost_center, is_group","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editabl
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.search.get_link_title
+    response: {"message":"Test Inclusive 10 + 20"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.client.get_value?doctype=Company&fieldname=default_sales_contact&filters=OUR TEST COMPANY&_=1795655258235
+    response: {"message":{"default_sales_contact":null}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges
+    response: {}
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Customer&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=customer&query=erpnext.controllers.queries.party_query&filters={"disabled":0,"company":"OUR TEST COMPANY"}
+    response: {"message":[{"value":"RUN-02 A Three","description":"RUN-02 A Three, 1 RUN-02 Street<br>\nKuala Lumpur<br>\nMalaysia<br>\n<br>\n","label":"RUN-02 A Three"},{"value":"RUN-02 C EM","description":"RUN-02 C EM, RUN-02 Group Loyalty One, 0124444444","label":"RUN-02 C EM"},{"value":"RUN-02 C First","descr
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655258236
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655258237
+NET step 5 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 X Group","description":"RUN-02 X Group, RUN-02 Group","label":"RUN-02 X Group"}]}
+NET step 6 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"RUN-02 X Group","tax_id":null,"customer_name":"RUN-02 X Group","language":"en","is_internal_customer":0,"represents_company":null}}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=en&doctype=Language&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=language&docname=en&fields_to_fetch=[]
+    response: {"message":{"name":"en"}}
+NET step 6 POST 200 http://localhost:8081/api/method/erpnext.accounts.party.get_party_details
+    response: {"message":{"customer":"RUN-02 X Group","customer_address":null,"address_display":null,"shipping_address_name":null,"shipping_address":null,"company_address":null,"company_address_display":null,"tax_category":"","contact_person":null,"contact_display":null,"contact_email":null,"contact_mobile":null,
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Group&doctype=Customer Group&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=customer_group&docname=RUN-02 Group&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Group"}}
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Selling&doctype=Price List&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=selling_price_list&filters={"selling":1,"enabled":1}&docname=RUN-02 Selling&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Selling"}}
+NET step 7 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[]}}
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Terms 50-50&doctype=Payment Terms Template&ignore_user_permissions=0&reference_doctype=Sales Order&page_length=10&link_fieldname=payment_terms_template&docname=RUN-02 Terms 50-50&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Terms 50-50"}}
+NET step 7 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_payment_terms
+    response: {"message":[{"payment_term":null,"description":null,"invoice_portion":50.0,"discount_type":"Percentage","discount":0.0,"mode_of_payment":null,"due_date_based_on":"Day(s) after invoice date","credit_days":0,"credit_months":0,"discount_validity_based_on":"Day(s) after invoice date","discount_validity"
+NET step 7 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[]}}
+NET step 7 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Item&ignore_user_permissions=0&reference_doctype=Sales Order Item&page_length=10&link_fieldname=item_code&query=erpnext.controllers.queries.item_query&filters={"is_sales_item":1,"customer":"RUN-02 X Group","has_variants":0,
+    response: {"message":[{"value":"item123","description":"TEST ITEM, Consumable","label":"item123"},{"value":"RUN-02 ITEM","description":"RUN-02 ITEM, Products","label":"RUN-02 ITEM"},{"value":"RUN-02 SERVICE","description":"RUN-02 SERVICE, Services","label":"RUN-02 SERVICE"}]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Item&with_parent=1&_=1795655258238
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Item&with_parent=1&_=1795655258239
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Item&with_parent=1&_=1795655258240
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Item&with_parent=1&_=1795655258241
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 ITEM","description":"RUN-02 ITEM, Products","label":"RUN-02 ITEM"}]}
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch
+    response: {"message":{"name":"RUN-02 ITEM","is_stock_item":1,"grant_commission":1}}
+NET step 16 POST 200 http://localhost:8081/api/method/run_doc_method
+    response: {"docs":[{"name":"new-sales-order-ctxgtssolt","owner":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPANY","naming_series":"SAL-ORD-.YYYY.-","customer":"RUN-02 X Group","customer_name":"RUN-02 X Group","order_type":"Sales","transaction_date":"2026-11-26","transaction_time":"09:07:38","
+NET step 22 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.apply_price_list
+    response: {"message":{"parent":{"price_list_currency":"MYR","price_list_uom_dependant":0,"plc_conversion_rate":1},"children":[{"price_list_rate":90.0,"doctype":"Sales Order Item","has_margin":false,"name":"new-sales-order-item-aixefhjdsb","free_item_data":[],"parent":"new-sales-order-ctxgtssolt","parenttype":
+NET step 23 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.pricing_rule.pricing_rule.apply_pricing_rule
+    response: {"message":[{"doctype":"Sales Order Item","has_margin":false,"name":"new-sales-order-item-aixefhjdsb","free_item_data":[],"parent":"new-sales-order-ctxgtssolt","parenttype":"Sales Order","child_docname":"new-sales-order-item-aixefhjdsb"}]}
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"SAL-ORD-2026-00003","owner":"Administrator","creation":"2026-11-26 09:08:02.787180","modified":"2026-11-26 09:08:02.787180","modified_by":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPANY","naming_series":"SAL-ORD-.YYYY.-","customer":"RUN-02 X Group","customer_name"
+NET step 23 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 23 POST 200 http://localhost:8081/api/method/erpnext.selling.doctype.sales_order.sales_order.get_stock_reservation_status
+    response: {"message":0}
+NET step 26 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Credit limit has been crossed for customer RUN-02 X Group (10636.36/5000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsappri@gmail.com)</li></ul>","as_table":false,"title":"Credit Limit Crossed","indicator":"red","raise_exception":1,"__frappe_exc_id":"c4209de88f7cf52fa765fd2864de744c43a765c6c7b931e2dda8c999","primary_action":{"label":"Send Email","server_action":"erpnext.selling.doctype.customer.customer.send_emails","hide_on_success":true,"args":{"customer":"RUN-02 X Group","company":"OUR TEST COMPANY"}}}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Credit limit has been crossed for customer RUN-02 X Group (10636.36/5000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsappri@gmail.com)</li></ul>
+    response: {"exception":"frappe.exceptions.ValidationError: Credit limit has been crossed for customer RUN-02 X Group (10636.36/5000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsappri@gmail.com)</li></ul>","exc_type":"Va
+NET step 28 GET 200 http://localhost:8081/api/resource/Sales Order?fields=["name","customer","docstatus","grand_total","selling_price_list","payment_terms_template"]&filters=[["customer","=","RUN-02 X Group"]]
+    response: {"data":[{"name":"SAL-ORD-2026-00003","customer":"RUN-02 X Group","docstatus":0,"grand_total":10636.36,"selling_price_list":"RUN-02 Selling","payment_terms_template":"RUN-02 Terms 50-50"}]}

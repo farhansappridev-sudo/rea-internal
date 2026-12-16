@@ -1,0 +1,1 @@
+{"data":[{"name":"RUN-02 P L2State","so_required":1,"dn_required":0,"restrict_to_companies":0},{"name":"RUN-02 P L2Zip","so_required":0,"dn_required":1,"restrict_to_companies":0},{"name":"RUN-02 P StateZip","so_required":0,"dn_required":0,"restrict_to_companies":1}]}

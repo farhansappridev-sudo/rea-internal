@@ -1,0 +1,22 @@
+evidence_id ev_a4c2e84861c2e7b61abd075e2d0b69e1e73763bc1d43fb3ebfa990d6947eb69f operation capture_browser_scenario -> L-form-menus.json
+[0] scenario_start completed
+    screenshot -> L-form-menus-00-scenario_start.png
+[1] w0 completed
+    screenshot -> L-form-menus-01-w0.png
+[2] view completed
+    screenshot -> L-form-menus-02-view.png
+[3] vieww completed
+    screenshot -> L-form-menus-03-vieww.png
+[4] esc1 completed
+    screenshot -> L-form-menus-04-esc1.png
+[5] create completed
+    screenshot -> L-form-menus-05-create.png
+[6] createw completed
+    screenshot -> L-form-menus-06-createw.png
+[7] esc2 completed
+    screenshot -> L-form-menus-07-esc2.png
+[8] actions completed
+    screenshot -> L-form-menus-08-actions.png
+[9] actionsw completed
+    screenshot -> L-form-menus-09-actionsw.png
+    accessibility -> L-form-menus-09-actionsw-accessibility.json

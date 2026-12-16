@@ -1,0 +1,50 @@
+evidence_id ev_97a0ea14317ad0d329ee739fdf6ddfd8bac05cef9c960b20764d6a24ba6d4928 operation capture_browser_scenario -> F-AC-internal-new.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] i1 completed
+[5] i1w completed
+[6] assert_companies_hidden completed
+[7] r0 completed
+[8] r0w completed
+[9] r1 completed
+[10] r1w completed
+[11] r1t completed
+[12] r2w completed
+[13] assert_companies_shown completed
+[14] s1 completed
+[15] s1w completed
+[16] rb_int completed
+[17] rb_comp completed
+[18] u1 completed
+[19] u1w completed
+[20] s2 completed
+[21] s2w completed
+[22] rb_off completed
+    screenshot -> F-AC-internal-new-22-rb_off.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595376287
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LE&_=1795595376288
+    response: {"docs":[{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-25 15:22:58.276638","modified_by":"Administrator","docstatus":0,"
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595376289
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_he
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 10 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 COMPANY&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company&docname=RUN-02 COMPANY&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 COMPANY"}}
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-25 16:29:47.179444","modified_by":"Administrator","docstatus":0,"
+NET step 16 GET 200 http://localhost:8081/api/resource/Customer?fields=["is_internal_customer","represents_company"]&filters=[["name","=","RUN-02 C LE"]]
+    response: {"data":[{"is_internal_customer":1,"represents_company":"RUN-02 COMPANY"}]}
+NET step 17 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Allowed To Transact With&parent=Customer&filters={"parent":"RUN-02 C LE"}&fields=["idx","company"]
+    response: {"message":[]}
+NET step 20 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-25 16:29:51.567783","modified_by":"Administrator","docstatus":0,"
+NET step 22 GET 200 http://localhost:8081/api/resource/Customer?fields=["is_internal_customer","represents_company"]&filters=[["name","=","RUN-02 C LE"]]
+    response: {"data":[{"is_internal_customer":0,"represents_company":null}]}

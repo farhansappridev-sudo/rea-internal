@@ -1,0 +1,14 @@
+evidence_id ev_7eed48df85f38395071840ff4c58334de8bf493b413758dc78b4d160f996c9fa operation capture_browser_scenario -> F-AC-internal-empty.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] i1 completed
+[5] i1w completed
+[6] i1s completed
+[7] i1sw completed
+    screenshot -> F-AC-internal-empty-07-i1sw.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795593872326
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 Switch Contact&_=1795593872327
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795593872328

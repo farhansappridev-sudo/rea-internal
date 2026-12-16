@@ -1,0 +1,27 @@
+evidence_id ev_252b25e918e296364a1121c8596b4cf54223e89775e8407703f77e705ddda927 operation capture_browser_scenario -> L-delete.json
+[0] scenario_start completed
+[1] w0 completed
+[2] dots completed
+[3] dotsw completed
+[4] del failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[5] delw cancelled ERROR "not executed after an earlier action failure"
+[6] yes cancelled ERROR "not executed after an earlier action failure"
+[7] yesw cancelled ERROR "not executed after an earlier action failure"
+[8] rb cancelled ERROR "not executed after an earlier action failure"
+[9] g2 cancelled ERROR "not executed after an earlier action failure"
+[10] g2w cancelled ERROR "not executed after an earlier action failure"
+[11] dots2 cancelled ERROR "not executed after an earlier action failure"
+[12] dots2w cancelled ERROR "not executed after an earlier action failure"
+[13] del2 cancelled ERROR "not executed after an earlier action failure"
+[14] del2w cancelled ERROR "not executed after an earlier action failure"
+[15] yes2 cancelled ERROR "not executed after an earlier action failure"
+[16] yes2w cancelled ERROR "not executed after an earlier action failure"
+[17] rb2 cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656292722
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 X Copy&_=1795656292723
+    response: {"docs":[{"name":"RUN-02 X Copy","owner":"Administrator","creation":"2026-11-26 09:01:58.697939","modified":"2026-11-26 09:24:08.857107","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 X Copy","customer_type":"Company","customer_group":"RUN-
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656292724
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:

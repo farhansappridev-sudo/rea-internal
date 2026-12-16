@@ -1,0 +1,62 @@
+evidence_id ev_1646b7bbee810af852df9bd5658acbb3fe110c0e9ff20c1db7639a90db38b349 operation capture_browser_scenario -> D-05-bypass-si-2.json
+[0] scenario_start completed
+[1] w0 completed
+[2] cr completed
+[3] crw completed
+[4] si completed
+[5] siw completed
+[6] sv completed
+[7] svw completed
+[8] sub completed
+[9] subw completed
+[10] yes completed
+[11] yesw completed
+[12] rb completed
+    screenshot -> D-05-bypass-si-2-12-rb.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Order&with_parent=1&_=1795655534978
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Sales Order&name=SAL-ORD-2026-00004&_=1795655534979
+    response: {"docs":[{"name":"SAL-ORD-2026-00004","owner":"Administrator","creation":"2026-11-26 09:10:57.236589","modified":"2026-11-26 09:11:03.141816","modified_by":"Administrator","docstatus":1,"idx":0,"company":"OUR TEST COMPANY","naming_series":"SAL-ORD-.YYYY.-","cu
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655534980
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 0 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Cost Center&with_parent=1&_=1795655534981
+    response: {"docs":[{"doctype":"DocType","name":"Cost Center","creation":"2013-01-23 19:57:17","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"parent_cost_center, is_group","issingle":0,"is_vir
+NET step 4 POST 200 http://localhost:8081/api/method/frappe.model.mapper.make_mapped_doc
+    response: {"message":{"owner":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPANY","naming_series":"ACC-SINV-.YYYY.-","customer":"RUN-02 X Group","customer_name":"RUN-02 X Group","posting_date":"2026-11-26","posting_time":"09:12:21.459778","set_posting_tim
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Sales Invoice&with_parent=1&_=1795655534982
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[],{}]}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_round_off_applicable_accounts
+    response: {}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.controllers.taxes_and_totals.get_rounding_tax_settings
+    response: {"message":0}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing
+    response: {"message":{"allow_to_edit_stock_uom_qty_for_sales":0,"allow_to_edit_stock_uom_qty_for_purchase":0,"allow_to_edit_stock_uom_qty_for_stock_entry":0}}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions
+    response: {"message":[[{"fieldname":"cost_center","document_type":"Cost Center"},{"fieldname":"project","document_type":"Project"}],{}]}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.setup.doctype.company.company.get_default_company_address
+    response: {}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.stock.get_item_details.get_item_tax_info
+    response: {"message":{}}
+NET step 5 POST 200 http://localhost:8081/api/method/erpnext.controllers.accounts_controller.get_default_taxes_and_charges
+    response: {}
+NET step 7 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"ACC-SINV-2026-00007","owner":"Administrator","creation":"2026-11-26 09:12:27.670876","modified":"2026-11-26 09:12:27.670876","modified_by":"Administrator","docstatus":0,"idx":0,"company":"OUR TEST COMPANY","company_tax_id":null,"naming_series
+NET step 10 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Credit limit has been crossed for customer RUN-02 X Group (10636.0/2000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsappri@gmail.com)</li></ul>","as_table":false,"title":"Credit Limit Crossed","indicator":"red","raise_exception":1,"__frappe_exc_id":"dcfbed9c2ee48e6793a82a086f2f622174b03feefe90729fcf6af0df","primary_action":{"label":"Send Email","server_action":"erpnext.selling.doctype.customer.customer.send_emails","hide_on_success":true,"args":{"customer":"RUN-02 X Group","company":"OUR TEST COMPANY"}}}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Credit limit has been crossed for customer RUN-02 X Group (10636.0/2000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsappri@gmail.com)</li></ul>
+    response: {"exception":"frappe.exceptions.ValidationError: Credit limit has been crossed for customer RUN-02 X Group (10636.0/2000.0)<br><br>Please contact any of the following users to extend the credit limits for RUN-02 X Group: <br><br><ul><li>OUR TEST ACCOUNT (fsapp
+NET step 12 GET 200 http://localhost:8081/api/resource/Sales Invoice?fields=["name","customer","docstatus","grand_total","debit_to","payment_terms_template","selling_price_list"]&filters=[["customer","=","RUN-02 X Group"]]
+    response: {"data":[{"name":"ACC-SINV-2026-00007","customer":"RUN-02 X Group","docstatus":0,"grand_total":10636.36,"debit_to":"Debtors - OTC","payment_terms_template":"RUN-02 Terms 50-50","selling_price_list":"RUN-02 Selling"}]}

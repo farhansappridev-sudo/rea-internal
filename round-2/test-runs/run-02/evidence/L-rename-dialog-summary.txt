@@ -1,0 +1,9 @@
+evidence_id ev_5ad040dc6d726dc11d02beb35a28c816a563c7d7df5d1daacdd95f4b52a803e2 operation capture_browser_scenario -> L-rename-dialog.json
+[0] scenario_start completed
+[1] w0 completed
+[2] dots completed
+[3] dotsw completed
+[4] ren completed
+[5] renw completed
+    screenshot -> L-rename-dialog-05-renw.png
+    accessibility -> L-rename-dialog-05-renw-accessibility.json

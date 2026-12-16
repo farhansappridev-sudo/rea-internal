@@ -1,0 +1,54 @@
+evidence_id ev_0bfcb66d4bb1753772882de1f165976b8f5c6fb6070b64c5a4429cb3bee020fd operation capture_browser_scenario -> F-AC-credit-rows.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] blur completed
+[7] blurw completed
+[8] sv completed
+[9] svw completed
+[10] rb_empty completed
+[11] g2 completed
+[12] g2w completed
+[13] tab2 completed
+[14] tab2w completed
+[15] c3 completed
+[16] c3w completed
+[17] c3f completed
+[18] c3v completed
+[19] c3b completed
+[20] c3x completed
+[21] sv3 completed
+[22] sv3w completed
+[23] rb_bad completed
+    screenshot -> F-AC-credit-rows-23-rb_bad.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653556746
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653556747
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:36:04.881562","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653556748
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:39:24.389178","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&fields=["idx","company","credit_limit","overdue_billing_threshold","bypass_credit_limit_check"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","credit_limit":0.0,"overdue_billing_threshold":0.0,"bypass_credit_limit_check":0}]}
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653567696
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653567697
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:39:24.389178","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 11 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653567698
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 18 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 19 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Company&doctype=Company&ignore_user_permissions=0&reference_doctype=Customer Credit Limit&page_length=10&link_fieldname=company&docname=No Such Company&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:39:37.981396","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Customer Credit Limit&parent=Customer&fields=["idx","company","credit_limit"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[{"idx":1,"company":null,"credit_limit":0.0}]}

@@ -1,0 +1,74 @@
+evidence_id ev_debd88bc882310ce2cd59644ae36e8679ceaa8d3e8ecc97c97a30702e078bd03 operation capture_browser_scenario -> D-06-flags-setup.json
+[0] scenario_start completed
+[1] w0 completed
+[2] t completed
+[3] tw completed
+[4] so completed
+[5] sow completed
+[6] sv completed
+[7] svw completed
+[8] g2 completed
+[9] g2w completed
+[10] t2 completed
+[11] t2w completed
+[12] dn completed
+[13] dnw completed
+[14] sv2 completed
+[15] sv2w completed
+[16] g3 completed
+[17] g3w completed
+[18] t3 completed
+[19] t3w completed
+[20] rs completed
+[21] rsw completed
+[22] m1 completed
+[23] m1w completed
+[24] m1f completed
+[25] m1v completed
+[26] m1e completed
+[27] m1x completed
+[28] blur completed
+[29] blurw completed
+[30] sv3 completed
+[31] sv3w completed
+[32] rb completed
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"L
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655772996
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 P L2State&_=1795655772997
+    response: {"docs":[{"name":"RUN-02 P L2State","owner":"Administrator",
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655772998
+    response: {"message":{"notification_logs":[{"from_user":"Administrator
+NET step 6 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 P L2State","owner":"Administrator",
+NET step 8 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"L
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655782404
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 P L2Zip&_=1795655782405
+    response: {"docs":[{"name":"RUN-02 P L2Zip","owner":"Administrator","c
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655782406
+    response: {"message":{"notification_logs":[{"from_user":"Administrator
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 P L2Zip","owner":"Administrator","c
+NET step 16 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"L
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795655791788
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 P StateZip&_=1795655791789
+    response: {"docs":[{"name":"RUN-02 P StateZip","owner":"Administrator"
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795655791790
+    response: {"message":{"notification_logs":[{"from_user":"Administrator
+NET step 22 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","la
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 COMPANY","description":"","labe
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 COMPANY&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query&docname=
+    response: {"message":{"name":"RUN-02 COMPANY"}}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=true&reference_doctype=Customer&page_length=10&link_fieldname=allowed_companies&query=erpnext.stock.doctype.company_restriction.company_restriction.company_query
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","la
+NET step 30 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 P StateZip","owner":"Administrator"
+NET step 32 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","so_required","dn_required","restrict_to_companies"]&filters=[["name","like","RUN-02 P %"]]
+    response: {"data":[{"name":"RUN-02 P L2State","so_required":1,"dn_requ

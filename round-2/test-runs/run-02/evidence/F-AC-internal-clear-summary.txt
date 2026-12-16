@@ -1,0 +1,79 @@
+evidence_id ev_4618f26b53d993bf104261d9fdc254a9cb29b044108f526a2d2941f8d2332b52 operation capture_browser_scenario -> F-AC-internal-clear.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] r1 completed
+[5] r1w completed
+[6] r1f completed
+[7] r1v completed
+[8] r1b completed
+[9] r1x completed
+[10] sv completed
+[11] svw completed
+[12] assert_rep failed ERROR "Analysis operation timed out after 4000ms: capture_browser_scenario"
+[13] g2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[14] g2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[15] tab2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] tab2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] add cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] addw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] cc cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] ccw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] ccf cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] ccv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] ccb cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] ccx cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] sv2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] sv2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] assert_row cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] g3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] g3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] tab3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] tab3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[32] unchk cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[33] unchkw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[34] sv3 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[35] sv3w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[36] rb_off cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[37] rb_offc cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653794147
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LE&_=1795653794148
+    response: {"docs":[{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-26 08:42:37.001213","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653794149
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=represents_company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 10 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LE","owner":"Administrator","creation":"2026-11-25 15:22:58.262198","modified":"2026-11-26 08:43:30.601591","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-0

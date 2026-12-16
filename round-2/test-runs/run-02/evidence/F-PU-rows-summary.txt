@@ -1,0 +1,85 @@
+evidence_id ev_1aae813a97985317e8a070fac716a99396782d5715d3e77875081c21be730fcb operation capture_browser_scenario -> F-PU-rows.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] u1 completed
+[7] u1w completed
+[8] u1f completed
+[9] u1v completed
+[10] u1b completed
+[11] u1x completed
+[12] add2 completed
+[13] add2w completed
+[14] u2 completed
+[15] u2w completed
+[16] u2f completed
+[17] u2v completed
+[18] u2b completed
+[19] u2x completed
+[20] sv completed
+[21] svw completed
+[22] rb_two completed
+[23] g2 completed
+[24] g2w completed
+[25] tab2 completed
+[26] tab2w completed
+[27] add3 completed
+[28] add3w completed
+[29] u3 completed
+[30] u3w completed
+[31] u3f completed
+[32] u3v completed
+[33] u3b completed
+[34] u3x completed
+[35] sv3 completed
+[36] sv3w completed
+[37] rb_dis completed
+[38] roles completed
+    screenshot -> F-PU-rows-38-roles.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654610565
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LM&_=1795654610566
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 16:39:08.200983","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C LM","customer_ty
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654610567
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":"Guest"},{"value":"rea-hruser@
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=User&with_parent=1&_=1795654610568
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"run02.portal2@example.com","description":"RUN-02 Portal2","label":"run02.portal2@example.com"}]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.portal2@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}&docname=run02.portal2@example.com&fields_to_fetch=[]
+    response: {"message":{"name":"run02.portal2@example.com"}}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":"Guest"},{"value":"rea-hruser@
+NET step 17 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"run02.portal1@example.com","description":"RUN-02 Portal1","label":"run02.portal1@example.com"}]}
+NET step 18 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.portal1@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}&docname=run02.portal1@example.com&fields_to_fetch=[]
+    response: {"message":{"name":"run02.portal1@example.com"}}
+NET step 20 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Added Customer Role to User <strong>run02.portal2@example.com</strong>.","as_table":false,"title":"Message","alert":1}
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-26 08:57:06.995588","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C LM","customer_ty
+NET step 22 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Portal User&parent=Customer&fields=["idx","user"]&filters={"parent":"RUN-02 C LM"}
+    response: {"message":[{"idx":1,"user":"run02.portal2@example.com"},{"idx":2,"user":"run02.portal1@example.com"}]}
+NET step 23 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654630783
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LM&_=1795654630784
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-26 08:57:06.995588","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C LM","customer_ty
+NET step 23 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654630785
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}
+    response: {"message":[{"value":"Administrator","description":"Administrator","label":"Administrator"},{"value":"fsappri@gmail.com","description":"OUR TEST ACCOUNT","label":"fsappri@gmail.com"},{"value":"Guest","description":"Guest","label":"Guest"},{"value":"rea-hruser@
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=User&with_parent=1&_=1795654630786
+NET step 32 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 33 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=run02.disabled@example.com&doctype=User&ignore_user_permissions=0&reference_doctype=Portal User&page_length=10&link_fieldname=user&filters={"ignore_user_type":true}&docname=run02.disabled@example.com&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 37 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Portal User&parent=Customer&fields=["idx","user"]&filters={"parent":"RUN-02 C LM"}
+    response: {"message":[{"idx":1,"user":"run02.portal2@example.com"},{"idx":2,"user":"run02.portal1@example.com"}]}
+NET step 38 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Has Role&parent=User&fields=["parent","role"]&filters=[["parent","like","run02.%"]]
+    response: {"message":[{"parent":"run02.portal1@example.com","role":"Customer"},{"parent":"run02.portal2@example.com","role":"Customer"}]}

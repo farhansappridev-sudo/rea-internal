@@ -1,0 +1,29 @@
+evidence_id ev_9c18cb92b8d6c21c9abaf49b509d6fb521c279a87b42ee3a96d2308608c719b6 operation capture_browser_scenario -> dialog-open.json
+[0] scenario_start completed
+    screenshot -> dialog-open-00-scenario_start.png
+[1] w1 completed
+    screenshot -> dialog-open-01-w1.png
+[2] add completed
+    screenshot -> dialog-open-02-add.png
+[3] w2 completed
+    screenshot -> dialog-open-03-w2.png
+    accessibility -> dialog-open-03-w2-accessibility.json
+<console> step 0 log %cUsing this console may allow attackers to impersonate you and steal your information. Do not enter or paste code that you do not understand. font-size: large
+<console> step 0 error Error connecting to socket.io: Invalid origin
+<console> step 2 warning QuickEntryForm: .mandatory is deprecated, use .docfields instead
+<console> step 2 warning QuickEntryForm: .mandatory is deprecated, use .docfields instead
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795591116469
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795591116470
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"ti
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.desk.listview.get_list_settings
+    request: doctype=Customer
+    response: {}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_list?fields=["name","filter_name","for_user","is_standard","filters","columns","sort_field","sort_order","route_signature"]&filters={"reference_doctype":"Customer"}&or_filters=[["for_user","=","Administrator"],["for_user","=",""]]&order_by=
+    response: {"message":[{"name":"Customer-Active","filter_name":"Active","for_user":"","is_standard":1,"filters"
+NET step 1 POST 200 http://localhost:8081/api/method/frappe.desk.reportview.get
+    request: doctype=Customer&fields=["`tabCustomer`.`name`","`tabCustomer`.`owner`","`tabCustomer`.`creation`","
+    response: {"message":{"keys":["name","owner","creation","modified","modified_by","_user_tags","_assign","_like
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.desk.reportview.get_count?doctype=Customer&filters=[["Customer","on_hold","=",1]]&fields=[]&distinct=false&limit=1001
+    response: {"message":2}

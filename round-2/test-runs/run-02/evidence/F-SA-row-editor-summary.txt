@@ -1,0 +1,64 @@
+evidence_id ev_5f085c22d36242839e2fefa6334ed8b488df2e6fa644040b68bc4b81949a89d0 operation capture_browser_scenario -> F-SA-row-editor.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] ed completed
+[5] edw completed
+[6] ro_amt completed
+[7] ro_cr completed
+[8] cnf failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[9] cnv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[10] incf cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[11] incv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[12] cnb cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[13] cnx cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[14] esc cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[15] escw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[16] sv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[17] svw cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[18] rb1 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[19] ed2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[20] ed2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[21] inc2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[22] inc2v cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[23] pcf cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[24] pcv cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[25] inc2b cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[26] inc2x cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[27] esc2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[28] esc2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[29] sv2 cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[30] sv2w cancelled ERROR "not executed after an earlier action failure"
+    url: missing
+[31] rb2 cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+    url: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795654352994
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C EM&_=1795654352995
+    response: {"docs":[{"name":"RUN-02 C EM","owner":"Administrator","creation":"2026-11-25 15:23:35.278428","modified":"2026-11-26 08:50:26.890151","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C EM","customer_type":"Company","customer_group":"RUN-02 Group Loyalty One","loyalty_program":"RUN-02 Loyalty Auto","customer_primary_contact":"RUN-02 C EM-RU
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795654352996
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name":"74j156des0","read":0,"document_type":"User","owner":"Administrator"

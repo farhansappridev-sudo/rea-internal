@@ -1,0 +1,97 @@
+evidence_id ev_34992e8e33cb291bc6ead7af331e65d8d48ea8b27021899719a3867ab0ddedeb operation capture_browser_scenario -> F-MI-supplier-rows.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] sn completed
+[7] snw completed
+[8] snb completed
+[9] snx completed
+[10] sv completed
+[11] svw completed
+[12] rb_same completed
+[13] g2 completed
+[14] g2w completed
+[15] tab2 completed
+[16] tab2w completed
+[17] add2 completed
+[18] add2w completed
+[19] c4 completed
+[20] c4w completed
+[21] c4f completed
+[22] c4v completed
+[23] c4b completed
+[24] c4x completed
+[25] sv2 completed
+[26] sv2w completed
+[27] rb_empty completed
+[28] g3 completed
+[29] g3w completed
+[30] tab3 completed
+[31] tab3w completed
+[32] add3 completed
+[33] add3w completed
+[34] c5 completed
+[35] c5w completed
+[36] c5f completed
+[37] c5v completed
+[38] c5b completed
+[39] c5x completed
+[40] n5 completed
+[41] n5w completed
+[42] n5f completed
+[43] n5x completed
+[44] n5b completed
+[45] n5y completed
+[46] sv3 completed
+[47] sv3w completed
+[48] rb_bad completed
+    screenshot -> F-MI-supplier-rows-48-rb_bad.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795652992979
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FE&_=1795652992980
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:28:47.676500","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","la
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795652992981
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name":"74j156des0","read":0,"document_type":"User","owner":"Administrator"
+NET step 10 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:28:47.676500","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","last_na
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:01.616915","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Supplier Number At Customer&parent=Customer&fields=["idx","company","supplier_number"]&filters={"parent":"RUN-02 C FE"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":2,"company":"RUN-02 COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":3,"company":"OUR TEST COMPANY","supplier_number":"   "}]}
+NET step 13 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653004846
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FE&_=1795653004847
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:01.616915","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","la
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653004848
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name":"74j156des0","read":0,"document_type":"User","owner":"Administrator"
+NET step 22 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=0&reference_doctype=Supplier Number At Customer&page_length=10&link_fieldname=company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:01.616915","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","last_na
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:14.901440","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":
+NET step 27 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Supplier Number At Customer&parent=Customer&fields=["idx","company","supplier_number"]&filters={"parent":"RUN-02 C FE"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":2,"company":"RUN-02 COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":3,"company":"OUR TEST COMPANY","supplier_number":"   "},{"idx":4,"company":"","supplier_number":null}]}
+NET step 28 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653018091
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C FE&_=1795653018092
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:14.901440","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","la
+NET step 28 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653018093
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name":"74j156des0","read":0,"document_type":"User","owner":"Administrator"
+NET step 37 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    request: txt=No Such Company&doctype=Company&ignore_user_permissions=0&reference_doctype=Supplier Number At Customer&page_length=10&link_fieldname=company
+    response: {"message":[]}
+NET step 38 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Company&doctype=Company&ignore_user_permissions=0&reference_doctype=Supplier Number At Customer&page_length=10&link_fieldname=company&docname=No Such Company&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 46 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    request: doc={"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:14.901440","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","customer_primary_contact":"RUN-02 A-RUN-02 C FE","mobile_no":"","email_id":"run02.fe@example.com","first_name":"RUN-02 A","last_na
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C FE","owner":"Administrator","creation":"2026-11-25 15:22:50.131129","modified":"2026-11-26 08:30:31.540787","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C FE","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"territory":null,"image":null,"default_currency":null,"default_bank_account":
+NET step 48 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Supplier Number At Customer&parent=Customer&fields=["idx","company","supplier_number"]&filters={"parent":"RUN-02 C FE"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":2,"company":"RUN-02 COMPANY","supplier_number":"SUP-<b>&amp;\"' é</b>"},{"idx":3,"company":"OUR TEST COMPANY","supplier_number":"   "},{"idx":4,"company":"","supplier_number":null},{"idx":5,"company":"OUR TEST COMPANY","supplier_number":"SUPLONG 123456789012345678901234567890123456789012345678901234

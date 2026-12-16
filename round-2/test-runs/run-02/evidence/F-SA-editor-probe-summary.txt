@@ -1,0 +1,9 @@
+evidence_id ev_ae1146684af520ebb3992a750950f4bbc73fde5e5999cceb688ae5b2b0bdfc5f operation capture_browser_scenario -> F-SA-editor-probe.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] ed completed
+[5] edw completed
+    screenshot -> F-SA-editor-probe-05-edw.png
+    dom -> F-SA-editor-probe-05-edw-dom.json

@@ -1,0 +1,105 @@
+evidence_id ev_19522fd27028371f39cb0bd14cb40cd8b94050efea831855b5476a4829054aed operation capture_browser_scenario -> F-AC-accounts-rows.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] add completed
+[5] addw completed
+[6] a1 completed
+[7] a1w completed
+[8] a1f completed
+[9] a1v completed
+[10] a1b completed
+[11] a1x completed
+[12] sv completed
+[13] svw completed
+[14] rb_usd completed
+[15] g2 completed
+[16] g2w completed
+[17] tab2 completed
+[18] tab2w completed
+[19] add2 completed
+[20] add2w completed
+[21] a2 completed
+[22] a2w completed
+[23] a2f completed
+[24] a2v completed
+[25] a2b completed
+[26] a2x completed
+[27] sv2 completed
+[28] sv2w completed
+[29] rb_dis completed
+[30] g3 completed
+[31] g3w completed
+[32] tab3 completed
+[33] tab3w completed
+[34] add3 completed
+[35] add3w completed
+[36] c3 completed
+[37] c3w completed
+[38] c3f completed
+[39] c3v completed
+[40] c3b completed
+[41] c3x completed
+[42] sv3 completed
+[43] sv3w completed
+[44] rb_co completed
+    screenshot -> F-AC-accounts-rows-44-rb_co.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653233271
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653233272
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-25 15:24:35.058580","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A City","customer_type":"Company","mobile_no":"","email_id":"","first_name":"","last_n
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653233273
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Account&ignore_user_permissions=0&reference_doctype=Party Account&page_length=10&link_fieldname=account&filters={"account_type":"Receivable","root_type":"Asset","company":"OUR TEST COMPANY","is_group":0}
+    response: {"message":[{"value":"Debtors - OTC","description":"","label":"Debtors - OTC"},{"value":"RUN-02 Debtors - OTC","description":"","label":"RUN-02 Debtors - OTC"},{"value":"RUN-02 Debtors USD - OTC","description":"","label":"RUN-02 Debtors USD - OTC"}]}
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653233274
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653233275
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653233276
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 6 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653233277
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 9 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Debtors USD - OTC","description":"","label":"RUN-02 Debtors USD - OTC"}]}
+NET step 10 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Debtors USD - OTC&doctype=Account&ignore_user_permissions=0&reference_doctype=Party Account&page_length=10&link_fieldname=account&filters={"account_type":"Receivable","root_type":"Asset","company":"OUR TEST COMPANY","i
+    response: {"message":{"name":"RUN-02 Debtors USD - OTC"}}
+NET step 12 POST 417 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Receivable Account: <strong>RUN-02 Debtors USD - OTC</strong> (<strong>USD</strong>) must be in either customer billing currency: <strong>None</strong> or Company default currency: <strong>MYR</strong>","as_table":false,"title":"Message","indicator":"red","raise_exception":1,"__frappe_exc_id":"75353ad65b7587175e342ba995f0647d501daeff7b3e8e92d8e65eea"}
+    EXCEPTION ValidationError: frappe.exceptions.ValidationError: Receivable Account: <strong>RUN-02 Debtors USD - OTC</strong> (<strong>USD</strong>) must be in either customer billing currency: <strong>None</strong> or Company default currency: <strong>MYR</strong>
+    response: {"exception":"frappe.exceptions.ValidationError: Receivable Account: <strong>RUN-02 Debtors USD - OTC</strong> (<strong>USD</strong>) must be in either customer billing currency: <strong>None</strong> or Company default currency: <strong>MYR</strong>","exc_type":"ValidationError","_exc_source":"erpnext (app)","exc":"[\"Traceback
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Party Account&parent=Customer&fields=["idx","company","account","advance_account"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[]}
+NET step 15 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653248283
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653248284
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-25 15:24:35.058580","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A City","customer_type":"Company","mobile_no":"","email_id":"","first_name":"","last_n
+NET step 15 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653248285
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_header":null,"modified":"2026-11-17 14:37:02.669740","docstatus":0,"name
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Account&ignore_user_permissions=0&reference_doctype=Party Account&page_length=10&link_fieldname=account&filters={"account_type":"Receivable","root_type":"Asset","company":"OUR TEST COMPANY","is_group":0}
+    response: {"message":[{"value":"Debtors - OTC","description":"","label":"Debtors - OTC"},{"value":"RUN-02 Debtors - OTC","description":"","label":"RUN-02 Debtors - OTC"},{"value":"RUN-02 Debtors USD - OTC","description":"","label":"RUN-02 Debtors USD - OTC"}]}
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653248286
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653248287
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653248288
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 21 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Account&with_parent=1&_=1795653248289
+    response: {"docs":[{"doctype":"DocType","name":"Account","creation":"2013-01-30 12:49:46","modified":"2026-10-31 10:36:32.214312","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_fields":"account_number","issingle":0,"is_virtual":0,"is_tree":1,"istable":0,"editable_grid":0,"track_changes":1,"module":"Acc
+NET step 24 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 25 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Debtors Disabled - OTC&doctype=Account&ignore_user_permissions=0&reference_doctype=Party Account&page_length=10&link_fieldname=account&filters={"account_type":"Receivable","root_type":"Asset","company":"OUR TEST COMPAN
+    response: {"message":{}}
+NET step 27 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:34:19.434247","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 A City","customer_type":"Company","alias":null,"gender":null,"customer_group":null,"te
+NET step 29 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Party Account&parent=Customer&fields=["idx","company","account","advance_account"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","account":null,"advance_account":null}]}
+NET step 30 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653262701
+NET step 30 GET None http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653262702
+NET step 30 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653262703

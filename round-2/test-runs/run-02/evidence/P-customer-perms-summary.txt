@@ -1,0 +1,13 @@
+evidence_id ev_21ca896c9cdcaa804684ba8e58db3b5573144c6460328361029b8dbf60c5ddc4 operation capture_browser_scenario -> P-customer-perms.json
+[0] scenario_start completed
+[1] docperm completed
+[2] custom completed
+[3] permlevels completed
+NET step 0 GET 200 http://localhost:8081/api/method/ping
+    response: {"message":"pong"}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=DocPerm&parent=DocType&fields=["role","permlevel","if_owner","select","read","write","create","delete","submit","cancel","amend","report","export","import","share","print","email"]&filters={"parent":"Customer"}&limit_page_length=50
+    response: {"message":[{"role":"Fulfillment User","permlevel":0,"if_own
+NET step 2 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Custom DocPerm&fields=["role","permlevel","if_owner","select","read","write","create","delete","submit","cancel","amend","report","export","import","share","print","email"]&filters={"parent":"Customer"}&limit_page_length=50
+    response: {"message":[]}
+NET step 3 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=DocField&parent=DocType&fields=["fieldname","permlevel"]&filters=[["parent","=","Customer"],["permlevel",">",0]]
+    response: {"message":[{"fieldname":"company_restrictions_section","per

@@ -1,0 +1,89 @@
+evidence_id ev_acfe2c869b026a64612f5c0055e9f566d8466deecf0d5796ff74ab40c7443a5c operation capture_browser_scenario -> F-DT-loyalty.json
+[0] scenario_start completed
+[1] w0 completed
+[2] c2 completed
+[3] c2w completed
+[4] c2f completed
+[5] c2v completed
+[6] c2b completed
+[7] c2x completed
+[8] c3 completed
+[9] c3w completed
+[10] c3f completed
+[11] c3v completed
+[12] c3b completed
+[13] c3x completed
+[14] lh completed
+[15] lhw completed
+[16] l1 completed
+[17] l1w completed
+[18] l1f completed
+[19] l1v completed
+[20] l1b completed
+[21] l1x completed
+[22] l2 completed
+[23] l2w completed
+[24] l2f completed
+[25] l2v completed
+[26] l2b completed
+[27] l2x completed
+[28] ro_tier_input completed
+[29] sv completed
+[30] svw completed
+[31] rb_loy completed
+[32] l3 completed
+[33] l3w completed
+[34] l3f completed
+[35] l3v completed
+[36] l3b completed
+[37] l3x completed
+[38] sv3 completed
+[39] sv3w completed
+[40] rb_loyclr completed
+[41] afn completed
+    screenshot -> F-DT-loyalty-41-afn.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795595921009
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C LM&_=1795595921010
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 16:32:31.801809","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795595921011
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","document_type":"User","link":null,"title":"Your password was changed by Administrator","email_content":null,"email_header":null,"read":0,
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Territory&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=territory&filters={"is_group":0}
+    response: {"message":[{"value":"Malaysia","description":"All Territories","label":"Malaysia"},{"value":"Rest Of The World","description":"All Territories","label":"Rest Of The World"}]}
+NET step 5 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Territory&with_parent=1&_=1795595921012
+    response: {"docs":[{"doctype":"DocType","name":"Territory","creation":"2013-01-10 16:34:24","modified":"2026-09-16 11:42:07","modified_by":"Administrator","owner":"Administrator","docstatus":0,"idx":1,"search_f
+NET step 8 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"AED","description":"","label":"AED"},{"value":"AUD","description":"","label":"AUD"},{"value":"CHF","description":"","label":"CHF"},{"value":"CNY","description":"","label":"CNY"},
+NET step 9 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency
+    response: {"message":[{"value":"AED","description":"","label":"AED"},{"value":"AUD","description":"","label":"AUD"},{"value":"CHF","description":"","label":"CHF"},{"value":"CNY","description":"","label":"CNY"},
+NET step 11 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 12 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=AFN&doctype=Currency&ignore_user_permissions=1&reference_doctype=Customer&page_length=10&link_fieldname=default_currency&docname=AFN&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 16 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Loyalty Program&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=loyalty_program
+    response: {"message":[{"value":"RUN-02 Loyalty","description":"","label":"RUN-02 Loyalty"},{"value":"RUN-02 Loyalty Auto","description":"","label":"RUN-02 Loyalty Auto"},{"value":"RUN-02 Loyalty Multi A","descr
+NET step 19 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 20 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Loyalty&doctype=Loyalty Program&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=loyalty_program&docname=No Such Loyalty&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 22 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Loyalty Program&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=loyalty_program
+    response: {"message":[{"value":"RUN-02 Loyalty","description":"","label":"RUN-02 Loyalty"},{"value":"RUN-02 Loyalty Auto","description":"","label":"RUN-02 Loyalty Auto"},{"value":"RUN-02 Loyalty Multi A","descr
+NET step 25 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[{"value":"RUN-02 Loyalty","description":"","label":"RUN-02 Loyalty"},{"value":"RUN-02 Loyalty Auto","description":"","label":"RUN-02 Loyalty Auto"},{"value":"RUN-02 Loyalty Multi A","descr
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=RUN-02 Loyalty&doctype=Loyalty Program&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=loyalty_program&docname=RUN-02 Loyalty&fields_to_fetch=[]
+    response: {"message":{"name":"RUN-02 Loyalty"}}
+NET step 29 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 16:39:01.784167","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 31 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","territory","default_currency","loyalty_program","loyalty_program_tier"]&filters=[["name","=","RUN-02 C LM"]]
+    response: {"data":[{"name":"RUN-02 C LM","territory":"","default_currency":null,"loyalty_program":"RUN-02 Loyalty","loyalty_program_tier":null}]}
+NET step 35 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Loyalty Program&ignore_user_permissions=0&reference_doctype=Customer&page_length=10&link_fieldname=loyalty_program
+    response: {"message":[{"value":"RUN-02 Loyalty","description":"","label":"RUN-02 Loyalty"},{"value":"RUN-02 Loyalty Auto","description":"","label":"RUN-02 Loyalty Auto"},{"value":"RUN-02 Loyalty Multi A","descr
+NET step 38 POST 200 http://localhost:8081/api/method/frappe.desk.form.save.savedocs
+    MESSAGE {"message":"Saved","as_table":false,"title":"Message","indicator":"green","alert":1}
+    response: {"docs":[{"name":"RUN-02 C LM","owner":"Administrator","creation":"2026-11-25 15:23:31.195833","modified":"2026-11-25 16:39:08.200983","modified_by":"Administrator","docstatus":0,"idx":0,"naming_serie
+NET step 40 GET 200 http://localhost:8081/api/resource/Customer?fields=["name","loyalty_program","loyalty_program_tier"]&filters=[["name","=","RUN-02 C LM"]]
+    response: {"data":[{"name":"RUN-02 C LM","loyalty_program":"","loyalty_program_tier":null}]}
+NET step 41 GET 200 http://localhost:8081/api/resource/Currency?fields=["name","enabled"]&filters=[["name","in",["AFN","ZWL"]]]
+    response: {"data":[{"name":"AFN","enabled":0},{"name":"ZWL","enabled":0}]}

@@ -1,0 +1,53 @@
+evidence_id ev_ce3e71990f647721e4dd8728691eda4a1f94aa9c8b693b6fdf21e6f0b2abff69 operation capture_browser_scenario -> F-AC-accounts-company.json
+[0] scenario_start completed
+[1] w0 completed
+[2] tab completed
+[3] tabw completed
+[4] c2 completed
+[5] c2w completed
+[6] c2f completed
+[7] c2v completed
+[8] c2b completed
+[9] c2x completed
+[10] sv completed
+[11] svw completed
+[12] shot_empty completed
+[13] rb_noco completed
+[14] g2 completed
+[15] g2w completed
+[16] tab2 completed
+[17] tab2w completed
+[18] c3 completed
+[19] c3w completed
+[20] c3f completed
+[21] c3v completed
+[22] c3b completed
+[23] c3x completed
+[24] sv2 completed
+[25] sv2w completed
+[26] rb_badco completed
+    screenshot -> F-AC-accounts-company-26-rb_badco.png
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653406296
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653406297
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:36:04.881562","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653406298
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 7 GET 200 http://localhost:8081/api/method/frappe.desk.search.search_link?txt=&doctype=Company&ignore_user_permissions=1&reference_doctype=Party Account&page_length=10&link_fieldname=company
+    response: {"message":[{"value":"OUR TEST COMPANY","description":"","label":"OUR TEST COMPANY"},{"value":"RUN-02 COMPANY","description":"","label":"RUN-02 COMPANY"}]}
+NET step 13 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Party Account&parent=Customer&fields=["idx","company","account","advance_account"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","account":null,"advance_account":"RUN-02 Customer Advances - OTC"},{"idx":2,"company":"RUN-02 COMPANY","account":null,"advance_account":null}]}
+NET step 14 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795653418371
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 A City&_=1795653418372
+    response: {"docs":[{"name":"RUN-02 A City","owner":"Administrator","creation":"2026-11-25 15:24:35.058580","modified":"2026-11-26 08:36:04.881562","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN
+NET step 14 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795653418373
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:
+NET step 21 POST 200 http://localhost:8081/api/method/frappe.desk.search.search_link
+    response: {"message":[]}
+NET step 22 GET 200 http://localhost:8081/api/method/frappe.client.validate_link_and_fetch?txt=No Such Company&doctype=Company&ignore_user_permissions=1&reference_doctype=Party Account&page_length=10&link_fieldname=company&docname=No Such Company&fields_to_fetch=[]
+    response: {"message":{}}
+NET step 26 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=Party Account&parent=Customer&fields=["idx","company","account","advance_account"]&filters={"parent":"RUN-02 A City"}
+    response: {"message":[{"idx":1,"company":"OUR TEST COMPANY","account":null,"advance_account":"RUN-02 Customer Advances - OTC"},{"idx":2,"company":"RUN-02 COMPANY","account":null,"advance_account":null}]}

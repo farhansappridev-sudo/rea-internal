@@ -1,0 +1,67 @@
+evidence_id ev_71fa9ca4bafe044cc265070c14b457f9ca71b2f63bc623edf2cc3a347aaeb726 operation capture_browser_scenario -> link-targets.json
+[0] scenario_start completed
+[1] child completed
+[2] ps completed
+[3] cf completed
+[4] cg completed
+[5] te completed
+[6] cu completed
+[7] pl completed
+[8] pt completed
+[9] lp completed
+[10] tc completed
+[11] tw completed
+[12] tg completed
+[13] sp completed
+[14] sr completed
+[15] ba completed
+[16] ac completed
+[17] co completed
+[18] us completed
+[19] ms completed
+[20] in completed
+[21] ge completed
+NET step 0 GET 200 http://localhost:8081/api/method/ping
+    response: {"message":"pong"}
+NET step 1 GET 200 http://localhost:8081/api/method/frappe.client.get_list?doctype=DocField&parent=DocType&filters=[["parent","in",["Party Account","Customer Credit Limit","Allowed To Transact With","Company Restriction","Sales Team","Portal User","Supplier Number At Customer"]],["fieldtype","not in",["Section Break",
+    response: {"message":[{"parent":"Allowed To Transact With","fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":1,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Company Restriction","fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":1,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Customer Credit Limit","fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Customer Credit Limit","fieldname":"credit_limit","label":"Credit Limit","fieldtype":"Currency","options":null,"reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Customer Credit Limit","fieldname":"overdue_billing_threshold","label":"Overdue Limit","fieldtype":"Currency","options":null,"reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Customer Credit Limit","fieldname":"bypass_credit_limit_check","label":"Bypass credit limit check at sales order","fieldtype":"Check","options":null,"reqd":0,"default":"0","read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Party Account","fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":1,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Party Account","fieldname":"account","label":"Default Account","fieldtype":"Link","options":"Account","reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Party Account","fieldname":"advance_account","label":"Advance Account","fieldtype":"Link","options":"Account","reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Portal User","fieldname":"user","label":"User","fieldtype":"Link","options":"User","reqd":1,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"sales_person","label":"Sales Person","fieldtype":"Link","options":"Sales Person","reqd":1,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"contact_no","label":"Contact No.","fieldtype":"Data","options":null,"reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"allocated_percentage","label":"Contribution (%)","fieldtype":"Float","options":null,"reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"allocated_amount","label":"Contribution to Net Total","fieldtype":"Currency","options":"Company:company:default_currency","reqd":0,"default":null,"read_only":1,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"commission_rate","label":"Commission Rate","fieldtype":"Data","options":null,"reqd":0,"default":null,"read_only":1,"fetch_from":"sales_person.commission_rate","non_negative":0,"depends_on":null},{"parent":"Sales Team","fieldname":"incentives","label":"Incentives","fieldtype":"Currency","options":"Company:company:default_currency","reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Supplier Number At Customer","fieldname":"company","label":"Company","fieldtype":"Link","options":"Company","reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null},{"parent":"Supplier Number At Customer","fieldname":"supplier_number","label":"Supplier Number","fieldtype":"Data","options":null,"reqd":0,"default":null,"read_only":0,"fetch_from":null,"non_negative":0,"depends_on":null}]}
+NET step 2 GET 200 http://localhost:8081/api/resource/Property Setter?fields=["doc_type","field_name","property","value"]&filters=[["doc_type","in",["Customer","Party Account","Customer Credit Limit","Sales Team","Portal User"]]]&limit_page_length=0
+    response: {"data":[{"doc_type":"Customer","field_name":"naming_series","property":"hidden","value":"1"},{"doc_type":"Customer","field_name":"naming_series","property":"reqd","value":"0"}]}
+NET step 3 GET 200 http://localhost:8081/api/resource/Custom Field?fields=["dt","fieldname","fieldtype"]&filters=[["dt","=","Customer"]]&limit_page_length=0
+    response: {"data":[]}
+NET step 4 GET 200 http://localhost:8081/api/resource/Customer Group?fields=["name","is_group","default_price_list","payment_terms"]&limit_page_length=0
+    response: {"data":[{"name":"All Customer Groups","is_group":1,"default_price_list":null,"payment_terms":null},{"name":"Commercial","is_group":0,"default_price_list":null,"payment_terms":null},{"name":"Government","is_group":0,"default_price_list":null,"payment_terms":null},{"name":"Individual","is_group":0,"default_price_list":null,"payment_terms":null},{"name":"Non Profit","is_group":0,"default_price_list":null,"payment_terms":null}]}
+NET step 5 GET 200 http://localhost:8081/api/resource/Territory?fields=["name","is_group"]&limit_page_length=0
+    response: {"data":[{"name":"All Territories","is_group":1},{"name":"Malaysia","is_group":0},{"name":"Rest Of The World","is_group":0}]}
+NET step 6 GET 200 http://localhost:8081/api/resource/Currency?filters=[["enabled","=",1]]&limit_page_length=0
+    response: {"data":[{"name":"AED"},{"name":"AUD"},{"name":"CHF"},{"name":"CNY"},{"name":"EUR"},{"name":"GBP"},{"name":"INR"},{"name":"JPY"},{"name":"MYR"},{"name":"USD"}]}
+NET step 7 GET 200 http://localhost:8081/api/resource/Price List?fields=["name","enabled","selling","buying","currency"]&limit_page_length=0
+    response: {"data":[{"name":"Standard Buying","enabled":1,"selling":0,"buying":1,"currency":"MYR"},{"name":"Standard Selling","enabled":1,"selling":1,"buying":0,"currency":"MYR"}]}
+NET step 8 GET 200 http://localhost:8081/api/resource/Payment Terms Template?limit_page_length=0
+    response: {"data":[]}
+NET step 9 GET 200 http://localhost:8081/api/resource/Loyalty Program?fields=["*"]&limit_page_length=0
+    response: {"data":[]}
+NET step 10 GET 200 http://localhost:8081/api/resource/Tax Category?fields=["name","disabled"]&limit_page_length=0
+    response: {"data":[]}
+NET step 11 GET 200 http://localhost:8081/api/resource/Tax Withholding Category?limit_page_length=0
+    response: {"data":[]}
+NET step 12 GET 200 http://localhost:8081/api/resource/Tax Withholding Group?limit_page_length=0
+    response: {"data":[]}
+NET step 13 GET 200 http://localhost:8081/api/resource/Sales Person?fields=["name","is_group","enabled","commission_rate"]&limit_page_length=0
+    response: {"data":[{"name":"Sales Team","is_group":1,"enabled":1,"commission_rate":null}]}
+NET step 14 GET 200 http://localhost:8081/api/resource/Sales Partner?fields=["name","commission_rate"]&limit_page_length=0
+    response: {"data":[]}
+NET step 15 GET 200 http://localhost:8081/api/resource/Bank Account?fields=["name","is_company_account","company","disabled"]&limit_page_length=0
+    response: {"data":[]}
+NET step 16 GET 200 http://localhost:8081/api/resource/Account?fields=["name","account_type","is_group","account_currency","company","disabled"]&filters=[["account_type","in",["Receivable","Payable"]]]&limit_page_length=0
+    response: {"data":[{"name":"Creditors - OTC","account_type":"Payable","is_group":0,"account_currency":"MYR","company":"OUR TEST COMPANY","disabled":0},{"name":"Employee Advances - OTC","account_type":"Payable","is_group":0,"account_currency":"MYR","company":"OUR TEST COMPANY","disabled":0},{"name":"Debtors - OTC","account_type":"Receivable","is_group":0,"account_currency":"MYR","company":"OUR TEST COMPANY","disabled":0}]}
+NET step 17 GET 200 http://localhost:8081/api/resource/Company?fields=["name","abbr","default_currency","country"]&limit_page_length=0
+    response: {"data":[{"name":"OUR TEST COMPANY","abbr":"OTC","default_currency":"MYR","country":"Malaysia"}]}
+NET step 18 GET 200 http://localhost:8081/api/resource/User?fields=["name","enabled","user_type"]&limit_page_length=0
+    response: {"data":[{"name":"Administrator","enabled":1,"user_type":"System User"},{"name":"fsappri@gmail.com","enabled":1,"user_type":"System User"},{"name":"Guest","enabled":1,"user_type":"Website User"},{"name":"rea-hruser@example.com","enabled":1,"user_type":"System User"},{"name":"rea-norole@example.com","enabled":1,"user_type":"Website User"}]}
+NET step 19 GET 200 http://localhost:8081/api/resource/Market Segment?limit_page_length=5
+    response: {"data":[{"name":"Lower Income"},{"name":"Middle Income"},{"name":"Upper Income"}]}
+NET step 20 GET 200 http://localhost:8081/api/resource/Industry Type?limit_page_length=5
+    response: {"data":[{"name":"Accounting"},{"name":"Advertising"},{"name":"Aerospace"},{"name":"Agriculture"},{"name":"Airline"}]}
+NET step 21 GET 200 http://localhost:8081/api/resource/Gender?limit_page_length=0
+    response: {"data":[{"name":"Male"},{"name":"Female"},{"name":"Other"},{"name":"Transgender"},{"name":"Genderqueer"},{"name":"Non-Conforming"},{"name":"Prefer not to say"}]}

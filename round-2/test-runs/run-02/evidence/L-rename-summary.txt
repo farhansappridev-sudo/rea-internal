@@ -1,0 +1,32 @@
+evidence_id ev_4ab953beb04e7956cb82acf184106c5fa3baa04e3b316a15604577802c21dec2 operation capture_browser_scenario -> L-rename.json
+[0] scenario_start completed
+[1] w0 completed
+[2] dots completed
+[3] dotsw completed
+[4] ren completed
+[5] renw completed
+[6] nn failed ERROR "Analysis operation timed out after 8000ms: capture_browser_scenario"
+[7] nnw cancelled ERROR "not executed after an earlier action failure"
+[8] go cancelled ERROR "not executed after an earlier action failure"
+[9] gow cancelled ERROR "not executed after an earlier action failure"
+[10] rb1 cancelled ERROR "not executed after an earlier action failure"
+[11] con cancelled ERROR "not executed after an earlier action failure"
+[12] g2 cancelled ERROR "not executed after an earlier action failure"
+[13] g2w cancelled ERROR "not executed after an earlier action failure"
+[14] dots2 cancelled ERROR "not executed after an earlier action failure"
+[15] dots2w cancelled ERROR "not executed after an earlier action failure"
+[16] ren2 cancelled ERROR "not executed after an earlier action failure"
+[17] ren2w cancelled ERROR "not executed after an earlier action failure"
+[18] nn2 cancelled ERROR "not executed after an earlier action failure"
+[19] nn2w cancelled ERROR "not executed after an earlier action failure"
+[20] go2 cancelled ERROR "not executed after an earlier action failure"
+[21] go2w cancelled ERROR "not executed after an earlier action failure"
+[22] rb2 cancelled ERROR "not executed after an earlier action failure"
+    screenshot: missing
+NET step 0 POST 200 http://localhost:8081/api/method/frappe.core.doctype.session_default_settings.session_default_settings.get_session_default_values
+    response: {"message":"[{\"fieldname\": \"company\", \"fieldtype\": \"Link\", \"options\": \"Company\", \"label\": \"Default Company\", \"default\": \"OUR TEST COMPANY\"}]"}
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoctype?doctype=Customer&with_parent=1&_=1795656444953
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.form.load.getdoc?doctype=Customer&name=RUN-02 C Last&_=1795656444954
+    response: {"docs":[{"name":"RUN-02 C Last","owner":"Administrator","creation":"2026-11-25 15:22:02.003077","modified":"2026-11-25 15:22:02.027435","modified_by":"Administrator","docstatus":0,"idx":0,"naming_series":"CUST-.YYYY.-","customer_name":"RUN-02 C Last","custome
+NET step 0 GET 200 http://localhost:8081/api/method/frappe.desk.doctype.notification_log.notification_log.get_notification_logs?limit=20&_=1795656444955
+    response: {"message":{"notification_logs":[{"from_user":"Administrator","description":null,"type":"Alert","idx":0,"email_content":null,"attached_file":null,"title":"Your password was changed by Administrator","link":null,"creation":"2026-11-17 14:37:02.669740","email_he
